@@ -55,6 +55,10 @@
       "name": "Trust strip",
       "settings": {}
     },
+    "oc-copy": {
+      "type": "oc-collection-copy",
+      "settings": {}
+    },
     "17875878061160196e": {
       "type": "apps",
       "blocks": {
@@ -79,12 +83,12 @@
             "max_width": 1000,
             "corner_styling": "soft",
             "quote_marks_style": "serif",
-            "card_color": "#FAF7F2",
-            "stars_and_quote_marks_color": "#AD9777",
+            "card_color": "#faf7f2",
+            "stars_and_quote_marks_color": "#ad9777",
             "text_color": "#000000",
             "arrows_color": "#000000",
             "show_border": true,
-            "border_color": "#AD9777",
+            "border_color": "#ad9777",
             "show_drop_shadow": true,
             "transition_speed": 5,
             "header_text": "Customers are saying",
@@ -97,16 +101,12 @@
         "judge_me_reviews_testimonials_carousel_E3cPgD"
       ],
       "settings": {}
-    },
-    "oc-copy": {
-      "type": "oc-collection-copy",
-      "settings": {}
     }
   },
   "order": [
     "main",
     "trust_strip_LAnWnr",
-    "17875878061160196e",
-    "oc-copy"
+    "oc-copy",
+    "17875878061160196e"
   ]
 }
