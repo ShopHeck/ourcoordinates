@@ -1,0 +1,66 @@
+{%- comment -%}
+  Holiday phase switcher (CRO audit, Dec 2026).
+
+  Outputs a short one-line message for the current point in the gifting
+  season, so the announcement bar, homepage hero and PDP never promise
+  something we can no longer deliver. The phase changes automatically at
+  render time from three dates in Theme settings → Gifting & upsells:
+
+    phase "engraved"  now <= holiday_engraved_cutoff   → personalized order-by
+    phase "fast"      now <= holiday_fast_cutoff        → in-stock, ships fast
+    phase "giftcard"  now <  occasion_date              → digital gift card
+    (after the occasion, or with settings blank, nothing renders)
+
+  @param {string} context - 'bar' (announcement / hero line) or 'pdp'
+  @param {boolean} [fast_product] - true on in-stock fast-ship products
+{%- endcomment -%}
+{%- liquid
+  assign hp_now = 'now' | date: '%s' | plus: 0
+  assign hp_label = settings.occasion_label
+  assign hp_phase = ''
+  if hp_label != blank and settings.occasion_date != blank
+    assign hp_occasion = settings.occasion_date | date: '%s' | plus: 0
+    if settings.holiday_engraved_cutoff != blank
+      assign hp_engraved = settings.holiday_engraved_cutoff | date: '%s' | plus: 86399
+    else
+      assign hp_engraved = 0
+    endif
+    if settings.holiday_fast_cutoff != blank
+      assign hp_fast = settings.holiday_fast_cutoff | date: '%s' | plus: 86399
+    else
+      assign hp_fast = 0
+    endif
+    if hp_now < hp_occasion
+      if hp_now <= hp_engraved
+        assign hp_phase = 'engraved'
+      elsif hp_now <= hp_fast
+        assign hp_phase = 'fast'
+      elsif settings.gift_card_url != blank
+        assign hp_phase = 'giftcard'
+      endif
+    endif
+  endif
+  assign hp_fast_url = settings.fast_ship_url | default: '/collections/ships-fast'
+-%}
+{%- case hp_phase -%}
+  {%- when 'engraved' -%}
+    {%- if context == 'pdp' and fast_product -%}
+      <span>In stock for {{ hp_label }} — order by <strong>{{ settings.holiday_fast_cutoff | date: '%A, %b %-d' }}</strong> and it ships in 1–2 business days.</span>
+    {%- elsif context == 'bar' -%}
+      <a href="/pages/christmas" style="color:inherit;text-decoration:underline">{{ hp_label }} gifts</a> · Order engraved pieces by {{ settings.holiday_engraved_cutoff | date: '%b %-d' }} · <a href="{{ hp_fast_url }}" style="color:inherit;text-decoration:underline">In-stock gifts</a> ship through {{ settings.holiday_fast_cutoff | date: '%b %-d' }}
+    {%- endif -%}
+  {%- when 'fast' -%}
+    {%- if context == 'pdp' and fast_product -%}
+      <span>In stock — order by <strong>{{ settings.holiday_fast_cutoff | date: '%A, %b %-d' }}</strong> and it ships in 1–2 business days for {{ hp_label }}.</span>
+    {%- elsif context == 'pdp' -%}
+      <span>Engraved pieces won’t arrive by {{ hp_label }} now. <a href="{{ hp_fast_url }}">Shop in-stock gifts that still will →</a>{% if settings.gift_card_url != blank %} or <a href="{{ settings.gift_card_url }}">send a gift card</a>.{% endif %}</span>
+    {%- else -%}
+      Still time for {{ hp_label }}: <a href="{{ hp_fast_url }}" style="color:inherit;text-decoration:underline">in-stock gifts ship in 1–2 business days</a> · order by {{ settings.holiday_fast_cutoff | date: '%b %-d' }}
+    {%- endif -%}
+  {%- when 'giftcard' -%}
+    {%- if context == 'pdp' -%}
+      <span>Too late to ship for {{ hp_label }}? <a href="{{ settings.gift_card_url }}">Send a digital gift card</a> — delivered by email instantly, so they can choose their place.</span>
+    {%- else -%}
+      Too late to ship for {{ hp_label }}? <a href="{{ settings.gift_card_url }}" style="color:inherit;text-decoration:underline">Send a digital gift card</a> — delivered instantly
+    {%- endif -%}
+{%- endcase -%}

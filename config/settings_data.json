@@ -22,7 +22,7 @@
     "guarantee_3": "Engraved to order in the USA",
     "guarantee_4": "Ships in 7–10 business days",
     "gift_wrap_product": "",
-    "upsell_collection": "best-sellers",
+    "upsell_collection": "ships-fast",
     "social_instagram": "https://www.instagram.com/ourcoordinates/",
     "social_facebook": "https://www.facebook.com/ourcoordinates/",
     "social_pinterest": "https://www.pinterest.com/ourcoordinates/",
@@ -51,6 +51,10 @@
       }
     },
     "occasion_label": "Christmas",
-    "occasion_date": "2026-12-25"
+    "occasion_date": "2026-12-25",
+    "holiday_engraved_cutoff": "2026-12-07",
+    "holiday_fast_cutoff": "2026-12-17",
+    "fast_ship_url": "/collections/ships-fast",
+    "gift_card_url": ""
   }
 }

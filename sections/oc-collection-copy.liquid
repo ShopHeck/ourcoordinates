@@ -84,6 +84,44 @@
   <script type="application/ld+json">{{ oc_collection_schema | strip_newlines | remove: '  ' }}</script>
 {%- endif -%}
 
+{%- comment -%}
+  FAQPage schema (AEO, Dec 2026): any <h3> in the editorial that ends in "?"
+  becomes a Question, answered by the text up to the next heading. Only on
+  the canonical view, and only when the questions are visible on the page.
+{%- endcomment -%}
+{%- if oc_show_editorial and oc_seo contains '?</h3>' -%}
+  {%- liquid
+    assign oc_faq_json = ''
+    assign oc_chunks = oc_seo | split: '<h3>'
+    for chunk in oc_chunks offset: 1
+      assign oc_parts = chunk | split: '</h3>'
+      assign oc_q = oc_parts.first | strip_html | strip
+      assign oc_q_last = oc_q | slice: -1, 1
+      if oc_q_last != '?' or oc_parts.size < 2
+        continue
+      endif
+      assign oc_a = oc_parts.last | split: '<h2>' | first | strip_html | strip | strip_newlines
+      if oc_a == blank
+        continue
+      endif
+      capture oc_item
+        echo '{"@type":"Question","name":'
+        echo oc_q | json
+        echo ',"acceptedAnswer":{"@type":"Answer","text":'
+        echo oc_a | json
+        echo '}}'
+      endcapture
+      if oc_faq_json != ''
+        assign oc_faq_json = oc_faq_json | append: ','
+      endif
+      assign oc_faq_json = oc_faq_json | append: oc_item
+    endfor
+  -%}
+  {%- if oc_faq_json != '' -%}
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{{ oc_faq_json }}]}</script>
+  {%- endif -%}
+{%- endif -%}
+
 {% schema %}
 {
   "name": "Collection copy & schema",

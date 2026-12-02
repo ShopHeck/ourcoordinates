@@ -11,6 +11,10 @@
     assign same_day_shipping = true
     assign prod_seconds = 0
   endif
+  assign fast_ship = false
+  if product.tags contains 'ships-fast' or same_day_shipping
+    assign fast_ship = true
+  endif
   assign transit_seconds = settings.transit_days | times: 86400
   assign preview_type = section.settings.preview_type | default: 'horizontal-bar'
   if product.handle == 'personalized-lock-necklace'
@@ -91,6 +95,8 @@
         <strong>{{ settings.shipping_promise }}.</strong>
         {%- if same_day_shipping -%}
           &nbsp;In stock &mdash; order by 12 PM ET for same-day shipping,
+        {%- elsif fast_ship -%}
+          &nbsp;In stock &mdash; ships in 1–2 business days
         {%- elsif is_bubble_necklace -%}
           &nbsp;Ships in 7–10 business days · Free remake on engraving errors
         {%- else -%}
@@ -101,7 +107,7 @@
         <p class="pdp__cta-line" style="margin:10px 0 0;font-size:0.92em;opacity:0.9">Drop your pin. We’ll engrave the coordinates in the USA.</p>
       {%- endif -%}
 
-      {%- if settings.occasion_label != blank and settings.occasion_date != blank and is_bubble_necklace == false -%}
+      {%- if settings.occasion_label != blank and settings.occasion_date != blank and is_bubble_necklace == false and fast_ship == false -%}
         {%- liquid
           assign occasion_ts = settings.occasion_date | date: '%s' | plus: 0
           assign lead_seconds = prod_seconds | plus: transit_seconds | plus: 259200
@@ -113,6 +119,15 @@
             <span>Ordering for {{ settings.occasion_label }}? Order by <strong>{{ order_by_ts | date: '%A, %b %-d' }}</strong> to unwrap it in time.</span>
           </p>
         {%- endif -%}
+      {%- endif -%}
+
+      {%- capture holiday_pdp -%}{%- render 'holiday-phase', context: 'pdp', fast_product: fast_ship -%}{%- endcapture -%}
+      {%- assign holiday_pdp = holiday_pdp | strip -%}
+      {%- if holiday_pdp != blank and is_bubble_necklace == false -%}
+        <p class="pdp__occasion">
+          <span class="pdp__occasion-dot" aria-hidden="true">◆</span>
+          {{ holiday_pdp }}
+        </p>
       {%- endif -%}
     </div>
 
@@ -425,7 +440,7 @@
             {%- if is_bubble_necklace -%}
               {% render 'pdp-bubble-delivery' %}
             {%- else -%}
-              {% render 'delivery-details', same_day_shipping: same_day_shipping %}
+              {% render 'delivery-details', same_day_shipping: fast_ship %}
             {%- endif -%}
             {%- if same_day_shipping -%}
               <p>In stock and ships the same day when ordered by 12 PM ET. If it arrives damaged, contact us for help.</p>

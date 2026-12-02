@@ -44,7 +44,10 @@
       {%- if s.cta1_label != blank -%}<a class="ah-btn" href="{{ s.cta1_link | default: '#' }}">{{ s.cta1_label }}</a>{%- endif -%}
       {%- if s.cta2_label != blank -%}<a class="ah-ghost" href="{{ s.cta2_link | default: '#' }}">{{ s.cta2_label }}</a>{%- endif -%}
     </div>
-    {%- if s.ship_line != blank -%}
+    {%- capture holiday_line -%}{%- render 'holiday-phase', context: 'bar' -%}{%- endcapture -%}{%- assign holiday_line = holiday_line | strip -%}
+    {%- if holiday_line != blank -%}
+    <div class="ah-ship"><span class="ah-pulse"></span><span>{{ holiday_line }}</span></div>
+    {%- elsif s.ship_line != blank -%}
     <div class="ah-ship"><span class="ah-pulse"></span><span>{{ s.ship_line }}</span></div>
     {%- endif -%}
   </div>

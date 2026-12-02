@@ -13,7 +13,7 @@
         </div>
         <ul class="cart-empty__reassurance" aria-label="Shopping benefits">
           <li>Free engraving</li>
-          <li>Made in the USA</li>
+          <li>Engraved in the USA</li>
           <li>Free shipping</li>
         </ul>
       </div>
@@ -126,7 +126,7 @@
           {%- endif -%}
 
           <p class="cart-footer__subtotal">Subtotal: {{ cart.total_price | money }}</p>
-          <p style="font-size:0.82rem;color:var(--c-ink-soft);margin:0">Taxes and shipping calculated at checkout. Orders ship in 7–10 business days · Free remake on engraving errors.</p>
+          <p style="font-size:0.82rem;color:var(--c-ink-soft);margin:0">Taxes and shipping calculated at checkout. Engraved pieces ship in 7–10 business days; in-stock gifts in 1–2 · Free remake on engraving errors.</p>
           <button type="submit" name="checkout" class="btn">Check out</button>
           {%- comment -%} Accelerated checkout wallets — see cart-drawer.liquid. {%- endcomment -%}
           {%- if additional_checkout_buttons -%}

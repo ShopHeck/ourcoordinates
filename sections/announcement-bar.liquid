@@ -2,9 +2,12 @@
   One offer, one place. Pulls from theme settings so the same promise
   shows in the announcement bar, PDP, and cart progress bar.
 {%- endcomment -%}
+{%- capture holiday_line -%}{%- render 'holiday-phase', context: 'bar' -%}{%- endcapture -%}{%- assign holiday_line = holiday_line | strip -%}
 <div class="announcement">
   {%- if product.handle == 'magnetic-couples-bracelet-set' -%}
     <strong>{{ settings.shipping_promise }}</strong> &nbsp;·&nbsp; Order by 12 PM ET for same-day shipping
+  {%- elsif holiday_line != blank -%}
+    {{ holiday_line }}
   {%- elsif section.settings.custom_text != blank -%}
     {{ section.settings.custom_text }}
   {%- else -%}
