@@ -852,10 +852,12 @@
     gap: 18px;
   }
 
+  /* Mobile: product photo first, then title/price, then buy box (CRO audit, Dec 2026).
+     DOM order stays summary-first so the H1 still leads for crawlers. */
   .pdp__summary {
     grid-column: 1;
     grid-row: auto;
-    order: 1;
+    order: 2;
   }
 
   [data-product].section { padding-top: 28px; }
@@ -864,7 +866,7 @@
   .pdp__gallery {
     grid-column: 1;
     grid-row: auto;
-    order: 2;
+    order: 1;
   }
 
   [data-buy-box] {
