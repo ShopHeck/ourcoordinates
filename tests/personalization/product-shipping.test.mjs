@@ -28,6 +28,19 @@ test('magnetic bracelet set advertises its in-stock same-day shipping cutoff', (
 test('other products retain the global production lead time', () => {
   assert.match(productSection, /assign prod_seconds = settings\.production_days \| times: 86400/);
   assert.match(productSection, /Ships in 7–10 business days/);
-  assert.match(productSection, /render 'delivery-details', same_day_shipping: same_day_shipping/);
+  assert.match(productSection, /render 'delivery-details', same_day_shipping: fast_ship/);
   assert.match(announcementBar, /Ships in 7–10 business days/);
+});
+
+test('in-stock products tagged ships-fast skip the engraving lead time', () => {
+  assert.match(productSection, /product\.tags contains 'ships-fast' or same_day_shipping[\s\S]*?assign fast_ship = true/);
+  assert.match(productSection, /elsif fast_ship -%}\s*&nbsp;In stock &mdash; ships in 1–2 business days/);
+  assert.match(productSection, /is_bubble_necklace == false and fast_ship == false -%}/);
+});
+
+test('holiday phase switches from engraved cutoff to in-stock to gift card', () => {
+  const snippet = read('snippets/holiday-phase.liquid');
+  assert.match(snippet, /assign hp_phase = 'engraved'[\s\S]*assign hp_phase = 'fast'[\s\S]*assign hp_phase = 'giftcard'/);
+  assert.match(announcementBar, /render 'holiday-phase', context: 'bar'/);
+  assert.match(productSection, /render 'holiday-phase', context: 'pdp', fast_product: fast_ship/);
 });

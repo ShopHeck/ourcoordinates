@@ -34,18 +34,25 @@
     <div class="product-grid">
       {%- liquid
         assign shown = 0
-        for product in section.settings.collection.products limit: 24
+        assign fc_current_id = 0
+        if request.page_type == 'product'
+          assign fc_current_id = product.id
+        endif
+        for fc_product in section.settings.collection.products limit: 24
           if shown >= section.settings.limit
             break
           endif
-          if section.settings.hide_sold_out and product.available == false
+          if fc_product.id == fc_current_id
+            continue
+          endif
+          if section.settings.hide_sold_out and fc_product.available == false
             continue
           endif
           assign card_loading = 'lazy'
           if section.settings.compact and shown < 4
             assign card_loading = 'eager'
           endif
-          render 'product-card', card_product: product, image_loading: card_loading
+          render 'product-card', card_product: fc_product, image_loading: card_loading
           assign shown = shown | plus: 1
         endfor
       -%}

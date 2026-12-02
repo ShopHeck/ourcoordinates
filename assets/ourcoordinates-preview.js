@@ -90,7 +90,11 @@
       this.baseImage = null;
       this.currentSrc = '';
       this.supports3D = Boolean(this._current3DShape() && this.canvas3d && window.OCJewelry3D);
-      this.mode = this.supports3D ? '3d' : 'photo';
+      // Lead with the real product photo on small screens (CRO audit, Dec 2026):
+      // shoppers see the piece first; the live 3D/photo preview takes over as
+      // soon as they focus or type into an engraving field (see onInputActivity).
+      const smallScreen = window.matchMedia && window.matchMedia('(max-width: 880px)').matches;
+      this.mode = smallScreen ? 'raw' : (this.supports3D ? '3d' : 'photo');
       this.isDesignMode = Boolean((window.Shopify && window.Shopify.designMode) || stageEl.dataset.designMode === 'true');
       this.calibrateMode = new URLSearchParams(window.location.search).has('calibrate');
       this.hudEl = null;

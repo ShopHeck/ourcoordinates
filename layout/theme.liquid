@@ -76,6 +76,8 @@
     elsif request.page_type == 'page' and page.handle == 'about-michael-heckert-founder-creator'
       assign seo_title = 'Michael Heckert, Founder of OurCoordinates'
       assign seo_description = 'Meet Michael Heckert, founder of OurCoordinates, and learn how meaningful places inspired a personalized coordinates jewelry business.'
+    elsif request.page_type == 'product' and product.handle contains 'package-protection' or request.page_type == 'product' and product.handle == 'routeins'
+      assign seo_noindex = true
     elsif request.page_type == 'page' and page.handle == 'gdpr-compliance'
       assign seo_title = 'GDPR Privacy Rights | OurCoordinates'
       assign seo_description = 'Manage GDPR privacy rights and request access, correction, deletion, or restriction of personal data processed by OurCoordinates.'
@@ -169,7 +171,7 @@
   {%- if seo_noindex -%}<meta name="robots" content="noindex,follow">{%- endif -%}
 
   <title>
-    {{ seo_title | escape_once }}
+    {{- seo_title | escape_once -}}
     {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
     {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
     {%- unless request.page_type == 'product' or request.page_type == 'article' -%}

@@ -43,7 +43,7 @@
         {%- if section.settings.empty_secondary_label != blank -%}
           <a class="cart-drawer__empty-alt" href="{{ empty_secondary_link }}">{{ section.settings.empty_secondary_label }}</a>
         {%- endif -%}
-        <p class="cart-drawer__empty-reassurance">Free engraving · Made in the USA · Free US shipping over $50</p>
+        <p class="cart-drawer__empty-reassurance">Free engraving · Engraved in the USA · Free US shipping over $50</p>
       </div>
 
     {%- else -%}
@@ -168,7 +168,7 @@
             {{ cart.total_price | money }}
           </span>
         </div>
-        <p class="cart-drawer__meta">Orders ship in 7–10 business days · Free remake on engraving errors. Taxes &amp; shipping calculated at checkout.</p>
+        <p class="cart-drawer__meta">Engraved pieces ship in 7–10 business days; in-stock gifts in 1–2 · Free remake on engraving errors. Taxes &amp; shipping calculated at checkout.</p>
 
         <button type="submit" name="checkout" class="btn btn--full cart-drawer__checkout">Check out</button>
         {%- comment -%}

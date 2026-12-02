@@ -69,6 +69,30 @@
         "id": "occasion_date",
         "label": "Occasion date (YYYY-MM-DD)",
         "info": "The reminder computes the last safe order date from your lead + transit times and hides itself once it has passed."
+      },
+      {
+        "type": "text",
+        "id": "holiday_engraved_cutoff",
+        "label": "Last day to order engraved pieces (YYYY-MM-DD)",
+        "info": "Until this date the announcement bar pushes personalized pieces. Afterwards it switches to in-stock gifts automatically."
+      },
+      {
+        "type": "text",
+        "id": "holiday_fast_cutoff",
+        "label": "Last day to order in-stock gifts (YYYY-MM-DD)",
+        "info": "In-stock products tagged 'ships-fast' are promoted until this date, then the site switches to the gift card."
+      },
+      {
+        "type": "text",
+        "id": "fast_ship_url",
+        "label": "In-stock gifts link",
+        "default": "/collections/ships-fast"
+      },
+      {
+        "type": "text",
+        "id": "gift_card_url",
+        "label": "Gift card product link",
+        "info": "e.g. /products/gift-card. Leave blank to skip the gift card phase."
       }
     ]
   },
