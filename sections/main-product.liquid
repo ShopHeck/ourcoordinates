@@ -473,6 +473,25 @@
     </div>
   </div>
 
+  {%- comment -%}
+    Recently viewed renders above the reviews header: the Judge.me widget is a
+    separate app section after this one, so anything placed after the header
+    here lands between the header and the reviews it introduces.
+  {%- endcomment -%}
+  {%- if section.settings.show_recently_viewed -%}
+  <section class="section" data-recently-viewed data-current-handle="{{ product.handle }}" hidden>
+    <div class="page-width">
+      <div class="section-head">
+        <div>
+          <p class="coord-eyebrow">Retrace your steps</p>
+          <h2 style="margin:0">Recently viewed</h2>
+        </div>
+      </div>
+      <div class="product-grid" data-rv-grid></div>
+    </div>
+  </section>
+  {%- endif -%}
+
   {%- if section.settings.review_style == 'app' -%}
     {%- comment -%} ---------- CUSTOMER REVIEWS ---------- {%- endcomment -%}
     <section class="page-width pdp-reviews" id="reviews" aria-labelledby="product-reviews-title">
@@ -526,19 +545,7 @@
   </script>
 </section>
 
-{%- if section.settings.show_recently_viewed -%}
-<section class="section" data-recently-viewed data-current-handle="{{ product.handle }}" hidden>
-  <div class="page-width">
-    <div class="section-head">
-      <div>
-        <p class="coord-eyebrow">Retrace your steps</p>
-        <h2 style="margin:0">Recently viewed</h2>
-      </div>
-    </div>
-    <div class="product-grid" data-rv-grid></div>
-  </div>
-</section>
-{%- endif -%}
+
 
 <dialog class="locator" data-locator>
   <div class="locator__head">
