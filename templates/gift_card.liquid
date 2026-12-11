@@ -1,17 +1,110 @@
 {% layout none %}
+{%- comment -%}
+  The page a gift card recipient opens from Shopify's gift card email.
+  Self-contained: layout none means theme.liquid's CSS variables aren't
+  loaded, so the palette is set here from the same theme settings.
+{%- endcomment -%}
 <!doctype html>
-<html>
+<html lang="{{ request.locale.iso_code }}">
 <head>
   <meta charset="utf-8">
-  <title>Gift card — {{ shop.name }}</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {{ 'base.css' | asset_url | stylesheet_tag }}
+  <meta name="robots" content="noindex">
+  <title>Your {{ gift_card.initial_value | money_without_trailing_zeros }} gift card — {{ shop.name }}</title>
+  {{ content_for_header }}
+  <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
+  <style>
+    :root{--ink:{{ settings.color_ink | default: '#141414' }};--paper:{{ settings.color_paper | default: '#f8f6f1' }};--gold:{{ settings.color_gold | default: '#b6976a' }};
+      --display:'Fraunces',Georgia,'Times New Roman',serif;--coord:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;--body:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+    main{max-width:560px;margin:0 auto;padding:48px 20px 64px;text-align:center}
+    .eyebrow{font:0.72rem var(--coord);letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+    h1{font:500 clamp(1.8rem,6vw,2.6rem)/1.15 var(--display);margin:0 0 8px}
+    .lede{margin:0 0 28px;color:rgba(20,20,20,.7)}
+    .card{background:var(--ink);color:var(--paper);border-radius:14px;padding:28px 24px;text-align:left;position:relative;overflow:hidden}
+    .card::after{content:"40.7128° N  ·  74.0060° W";position:absolute;right:18px;top:16px;font:0.66rem var(--coord);letter-spacing:.16em;opacity:.45}
+    .card__brand{font:500 1.15rem var(--display);margin:0 0 26px}
+    .card__value{font:500 2.6rem/1 var(--display);margin:0}
+    .card__balance{font-size:.85rem;opacity:.75;margin:6px 0 0}
+    .code{margin:22px 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .code__text{font:1.05rem var(--coord);letter-spacing:.14em;background:rgba(255,255,255,.08);padding:10px 12px;border-radius:6px;flex:1 1 auto}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;border-radius:2px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font:600 .86rem var(--body);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+    .btn--light{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+    .btn--ghost{background:transparent;color:var(--ink)}
+    .meta{font-size:.85rem;color:rgba(20,20,20,.7);margin:16px 0 0}
+    .notice{background:#fff;border:1px solid rgba(20,20,20,.12);border-radius:4px;padding:12px 14px;margin:18px 0 0}
+    .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:28px 0 0}
+    .qr{margin:28px auto 0;width:132px}
+    .qr img,.qr canvas{width:132px;height:132px}
+    .steps{text-align:left;margin:36px 0 0;padding:0;list-style:none;border-top:1px solid rgba(20,20,20,.12)}
+    .steps li{padding:12px 0;border-bottom:1px solid rgba(20,20,20,.12);font-size:.92rem}
+    .steps b{font:0.72rem var(--coord);letter-spacing:.14em;color:var(--gold);margin-right:8px}
+    :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+    @media print{.actions,.qr{display:none}}
+  </style>
 </head>
-<body style="text-align:center;padding:60px 20px">
-  <h1>{{ shop.name }} gift card</h1>
-  <p style="font-family:var(--f-coord);font-size:1.4rem;letter-spacing:0.2em">{{ gift_card.code | format_code }}</p>
-  <p>Value: {{ gift_card.initial_value | money }}</p>
-  {% if gift_card.expired %}<p>This gift card has expired.</p>{% endif %}
-  <a class="btn" href="{{ shop.url }}">Shop now</a>
+<body>
+  <main>
+    <p class="eyebrow">A gift for you</p>
+    <h1>Choose the place that matters.</h1>
+    <p class="lede">Use this card on any piece at {{ shop.name }} — coordinates, names, dates, or the words only you two understand.</p>
+
+    <section class="card" aria-label="Gift card details">
+      <p class="card__brand">{{ shop.name }}</p>
+      <p class="card__value">{{ gift_card.initial_value | money_without_trailing_zeros }}</p>
+      {%- if gift_card.balance != gift_card.initial_value -%}
+        <p class="card__balance">{{ gift_card.balance | money }} remaining</p>
+      {%- endif -%}
+      <div class="code">
+        <span class="code__text" id="GiftCardCode">{{ gift_card.code | format_code }}</span>
+        <button type="button" class="btn btn--light" data-copy="{{ gift_card.code }}">Copy code</button>
+      </div>
+    </section>
+
+    {%- if gift_card.expired or gift_card.enabled == false -%}
+      <p class="notice" role="status">This gift card is {% if gift_card.expired %}expired{% else %}no longer active{% endif %}. <a href="{{ routes.root_url }}pages/contact">Contact us</a> if you think that’s a mistake.</p>
+    {%- elsif gift_card.expires_on -%}
+      <p class="meta">Use it by {{ gift_card.expires_on | date: '%B %-d, %Y' }}.</p>
+    {%- endif -%}
+
+    {%- if gift_card.message != blank -%}
+      <p class="notice">{{ gift_card.message | escape }}</p>
+    {%- endif -%}
+
+    <div class="actions">
+      <a class="btn" href="{{ routes.root_url }}">Start shopping</a>
+      {%- if gift_card.pass_url -%}
+        <a class="btn btn--ghost" href="{{ gift_card.pass_url }}">Add to Apple Wallet</a>
+      {%- endif -%}
+      <button type="button" class="btn btn--ghost" onclick="window.print()">Print</button>
+    </div>
+
+    <div class="qr" id="GiftCardQr" data-identifier="{{ gift_card.qr_identifier }}" aria-hidden="true"></div>
+
+    <ol class="steps">
+      <li><b>01</b>Pick a piece and personalize it.</li>
+      <li><b>02</b>Enter the code above at checkout.</li>
+      <li><b>03</b>Any balance stays on the card for next time.</li>
+    </ol>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var btn = document.querySelector('[data-copy]');
+      if (btn && navigator.clipboard) {
+        btn.addEventListener('click', function () {
+          navigator.clipboard.writeText(btn.dataset.copy).then(function () {
+            btn.textContent = 'Copied ✓';
+            setTimeout(function () { btn.textContent = 'Copy code'; }, 2000);
+          });
+        });
+      } else if (btn) { btn.hidden = true; }
+      var qr = document.getElementById('GiftCardQr');
+      if (qr && qr.dataset.identifier && window.QRCode) {
+        new QRCode(qr, { text: qr.dataset.identifier, width: 132, height: 132 });
+      }
+    });
+  </script>
 </body>
 </html>

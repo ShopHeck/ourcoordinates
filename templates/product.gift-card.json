@@ -1,0 +1,40 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "preview_type": "horizontal-bar",
+        "review_style": "none",
+        "show_engraving": false,
+        "engraving_required": false,
+        "engraving_placeholder": "",
+        "engraving_max": 30,
+        "atc_label": "Add to cart",
+        "show_dynamic_checkout": true,
+        "show_recently_viewed": false,
+        "set_pieces": "auto",
+        "set_necklace_style": "bar",
+        "set_upsell_product": "",
+        "set_upsell_heading": "Make it a set"
+      }
+    },
+    "cross": {
+      "type": "featured-collection",
+      "settings": {
+        "compact": false,
+        "eyebrow": "Or choose for them",
+        "heading": "Pieces they can personalize",
+        "subheading": "",
+        "collection": "best-sellers",
+        "limit": 4,
+        "hide_sold_out": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "cross"
+  ]
+}

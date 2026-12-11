@@ -40,3 +40,11 @@ shopify-payment-terms{display:block;font-size:0.82rem;color:var(--c-ink-soft);ma
 .pdp__express-note{margin:10px 0 0;font-size:0.8rem;color:var(--c-ink-soft);}
 .gift-note__status{margin:6px 0 0;min-height:1.2em;font-family:var(--f-coord);font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--c-gold-text);}
 .additional-checkout-buttons[aria-busy="true"]{opacity:0.55;pointer-events:none;}
+.gc-recipient{margin:0 0 12px;}
+.gc-recipient__toggle{margin-bottom:0;}
+.gc-recipient__fields{border:1px solid var(--c-line);border-top:0;border-radius:0 0 3px 3px;padding:14px;display:grid;gap:4px;background:#fff;}
+.gc-recipient__label{font-size:0.8rem;font-weight:600;margin-top:8px;}
+.gc-recipient__label:first-child{margin-top:0;}
+.gc-recipient__opt{font-weight:400;color:var(--c-ink-soft);}
+.gc-recipient__input{width:100%;padding:10px 12px;border:1px solid var(--c-line);border-radius:2px;background:#fff;font-size:0.95rem;}
+.gc-recipient__input:focus-visible{outline:2px solid var(--c-gold);outline-offset:1px;}

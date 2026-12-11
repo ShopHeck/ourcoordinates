@@ -1901,3 +1901,34 @@ function productPersonalizationPending(form) {
     }, { capture: true, passive: ev !== 'keydown' });
   });
 })();
+
+(function () {
+  'use strict';
+  /* Gift card recipient delivery: enable the recipient fields only while
+     "Send it straight to them" is ticked, so an unticked form submits none
+     of Shopify's recipient properties. */
+  document.querySelectorAll('[data-gc-recipient]').forEach(function (wrap) {
+    var toggle = wrap.querySelector('[data-gc-recipient-toggle]');
+    var fields = wrap.querySelector('[data-gc-recipient-fields]');
+    var offset = wrap.querySelector('[data-gc-offset]');
+    var date = wrap.querySelector('[data-gc-date]');
+    var msg = wrap.querySelector('[data-gc-message]');
+    var count = wrap.querySelector('[data-gc-count]');
+    if (!toggle || !fields) return;
+    function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+    if (date) {
+      var today = new Date();
+      var max = new Date(today.getTime() + 90 * 86400000);
+      date.min = iso(today);
+      date.max = iso(max);
+    }
+    if (offset) offset.value = String(new Date().getTimezoneOffset());
+    function sync() {
+      fields.hidden = !toggle.checked;
+      fields.querySelectorAll('input, textarea').forEach(function (el) { el.disabled = !toggle.checked; });
+    }
+    toggle.addEventListener('change', sync);
+    if (msg && count) msg.addEventListener('input', function () { count.textContent = msg.value.length; });
+    sync();
+  });
+})();
