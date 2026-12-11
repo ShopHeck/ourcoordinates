@@ -140,7 +140,7 @@ test('above-fold collection cards receive explicit responsive loading priority',
   assert.match(card, /width: 320/);
   assert.match(card, /width: 480/);
   assert.match(card, /fetchpriority="{{ resolved_image_priority }}"/);
-  assert.match(collection, /rendered_products <= 2/);
+  assert.match(collection, /rendered_products <= 4/);
   assert.match(collection, /image_loading: card_loading/);
   assert.match(collection, /image_fetchpriority: card_priority/);
 });

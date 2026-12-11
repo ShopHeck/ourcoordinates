@@ -64,10 +64,16 @@ test('gift finder uses the cheapest available variant for price and destination'
   assert.match(source, /7500 \| money_with_currency \| strip_html/);
 });
 
-test('homepage puts featured products directly after a compact, accurately labeled hero', () => {
+test('homepage leads with an accurately labeled hero and compact featured products as the first product grid', () => {
   const home = template('templates/index.json');
   const hero = home.sections[home.order[0]].settings;
-  assert.equal(home.order[1], 'featured');
+  // Merchant placed the slim marquee and trust strip between the hero and
+  // featured grid in the theme editor (Nov 2026); featured must still be the
+  // first product grid on the page.
+  assert.equal(home.sections[home.order[0]].type, 'atelier-hero');
+  const firstGrid = home.order.find((key) => home.sections[key].type === 'featured-collection');
+  assert.equal(firstGrid, 'featured');
+  assert.ok(home.order.indexOf('featured') <= 3, 'featured products drifted too far below the hero');
   assert.equal(home.sections.featured.settings.compact, true);
   assert.equal(hero.show_etching, true);
   assert.equal(hero.etch_caption, '');

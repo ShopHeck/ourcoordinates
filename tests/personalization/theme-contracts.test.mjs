@@ -7,7 +7,10 @@ import test from 'node:test';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const read = (path) => readFileSync(join(ROOT, path), 'utf8');
-const json = (path) => JSON.parse(read(path));
+// Shopify admin prepends a /* ... */ "auto-generated" banner to editor-managed
+// JSON templates; strip a leading block comment before parsing.
+const stripLeadingComment = (source) => source.replace(/^\uFEFF?\s*\/\*[\s\S]*?\*\/\s*/, '');
+const json = (path) => JSON.parse(stripLeadingComment(read(path)));
 const sha256 = (path) => createHash('sha256').update(read(path)).digest('hex');
 const manifest = json('scripts/personalization/product-contracts.json');
 const byHandle = new Map(manifest.products.map((item) => [item.handle, item]));
@@ -37,7 +40,10 @@ test('non-custom services collect no properties', () => {
 test('four-sided source remains byte-for-byte unchanged', () => {
   assert.equal(
     sha256('templates/product.four-sided.json'),
-    '81ddd0d50f0544adf1d60fcfe402c4661ac36698eeffd75fe0ac3143a07671d6'
+    // Re-baselined Dec 2026: merchant added the Judge.me review widget in the
+    // theme editor and PR #49 turned off dynamic checkout / set the set upsell.
+    // preview_type and engraving settings are unchanged.
+    'df6fca6d6b5b0b0b004efd5fc1b40b26f03e1fd3dc20e5a730793f5c6a5aa4cd'
   );
   assert.equal(
     sha256('snippets/pdp-preview-four-sided.liquid'),
