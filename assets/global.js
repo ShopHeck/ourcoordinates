@@ -204,9 +204,31 @@ function productPersonalizationPending(form) {
       else delete root.dataset.metal;
     }
 
+    /* Strike through option values that have no purchasable variant with the
+       other current selections (e.g. a color that is sold out in every size),
+       so shoppers don't pick a dead end and only then see "Sold out". */
+    function syncOptionAvailability() {
+      if (!product || !product.variants) return;
+      var opts = currentOptions();
+      root.querySelectorAll('[data-option-index]').forEach(function (group) {
+        var idx = parseInt(group.dataset.optionIndex, 10);
+        group.querySelectorAll('input[type="radio"]').forEach(function (input) {
+          var reachable = product.variants.some(function (v) {
+            if (!v.available || v.options[idx] !== input.value) return false;
+            return v.options.every(function (o, i) { return i === idx || opts[i] === undefined || o === opts[i]; });
+          });
+          var label = group.querySelector('label[for="' + input.id + '"]');
+          if (label) label.classList.toggle('is-unavailable', !reachable);
+          if (reachable) input.removeAttribute('aria-label');
+          else input.setAttribute('aria-label', input.value + ' (sold out)');
+        });
+      });
+    }
+
     function updateVariant(revealInGallery) {
       var v = matchVariant();
       syncMetal();
+      syncOptionAvailability();
       if (form) {
         if (!v || !v.available) form.dataset.expressUnavailable = 'true';
         else delete form.dataset.expressUnavailable;

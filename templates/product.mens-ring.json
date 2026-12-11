@@ -1,0 +1,77 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "details": {
+          "type": "accordion",
+          "settings": {
+            "title": "Product details",
+            "content": "<ul><li>Sold as shown — no engraving or personalization.</li><li>Wide signet-style band with a raised wolf design and detailed sides.</li><li>US whole sizes 9–12.</li></ul><p><strong>Care:</strong> Wipe with a soft, dry cloth after wear. Take it off before swimming, showering, or using household cleaners to keep the finish bright.</p>"
+          }
+        },
+        "sizing": {
+          "type": "accordion",
+          "settings": {
+            "title": "Finding your size",
+            "content": "<p>Wide, chunky bands fit snugger than a thin band in the same size. If you’re between sizes, or you usually wear a slim band, go up one size.</p><p>No ring to measure? Wrap a strip of paper around the base of your finger, mark where it overlaps, and measure the length in millimeters: about 61.6 mm is a size 9, 64.1 mm a 10, 66.6 mm an 11, and 69.1 mm a 12. Full measurements are on our <a href=\"/pages/ring-size-chart\">ring size chart</a>.</p><p>Wrong size? Unworn rings can be returned within 30 days of delivery.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "details",
+        "sizing"
+      ],
+      "settings": {
+        "preview_type": "horizontal-bar",
+        "review_style": "app",
+        "show_engraving": false,
+        "engraving_required": false,
+        "engraving_placeholder": "",
+        "engraving_max": 30,
+        "atc_label": "Add to cart",
+        "show_dynamic_checkout": true,
+        "show_recently_viewed": true,
+        "set_pieces": "auto",
+        "set_necklace_style": "bar",
+        "set_upsell_product": "",
+        "set_upsell_heading": "Make it a set"
+      }
+    },
+    "apps_mTE6aG": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_fLQjhg": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "real_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "other_products_reviews"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_fLQjhg"
+      ],
+      "settings": {}
+    },
+    "cross": {
+      "type": "featured-collection",
+      "settings": {
+        "compact": false,
+        "eyebrow": "Wear it with",
+        "heading": "More men's rings",
+        "subheading": "",
+        "collection": "mens-rings",
+        "limit": 4,
+        "hide_sold_out": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "apps_mTE6aG",
+    "cross"
+  ]
+}
