@@ -11,6 +11,7 @@
     assign same_day_shipping = true
     assign prod_seconds = 0
   endif
+  assign is_gift_card = product.gift_card?
   assign fast_ship = false
   if product.tags contains 'ships-fast' or same_day_shipping
     assign fast_ship = true
@@ -91,6 +92,11 @@
         {%- endif -%}
       </p>
 
+      {%- if is_gift_card -%}
+      <p class="pdp__shipline">
+        <strong>Delivered by email.</strong>&nbsp;Send it now or schedule it for the day you choose &mdash; nothing to ship.
+      </p>
+      {%- else -%}
       <p class="pdp__shipline">
         <strong>{{ settings.shipping_promise }}.</strong>
         {%- if same_day_shipping -%}
@@ -103,10 +109,12 @@
           &nbsp;Ships in 7–10 business days · Free remake on engraving errors
         {%- endif -%}
       </p>
+      {%- endif -%}
       {%- if section.settings.show_engraving and is_bubble_necklace == false -%}
         <p class="pdp__cta-line" style="margin:10px 0 0;font-size:0.92em;opacity:0.9">Drop your pin. We’ll engrave the coordinates in the USA.</p>
       {%- endif -%}
 
+      {%- unless is_gift_card -%}
       {%- if settings.occasion_label != blank and settings.occasion_date != blank and is_bubble_necklace == false and fast_ship == false -%}
         {%- liquid
           assign occasion_ts = settings.occasion_date | date: '%s' | plus: 0
@@ -120,10 +128,11 @@
           </p>
         {%- endif -%}
       {%- endif -%}
+      {%- endunless -%}
 
       {%- capture holiday_pdp -%}{%- render 'holiday-phase', context: 'pdp', fast_product: fast_ship -%}{%- endcapture -%}
       {%- assign holiday_pdp = holiday_pdp | strip -%}
-      {%- if holiday_pdp != blank and is_bubble_necklace == false -%}
+      {%- if holiday_pdp != blank and is_bubble_necklace == false and is_gift_card == false -%}
         <p class="pdp__occasion">
           <span class="pdp__occasion-dot" aria-hidden="true">◆</span>
           {{ holiday_pdp }}
@@ -303,7 +312,11 @@
         {%- liquid
           assign gift_wrap = settings.gift_wrap_product
         -%}
-        {%- if gift_wrap != blank and gift_wrap.available and product.id != gift_wrap.id -%}
+        {%- if is_gift_card -%}
+          {% render 'gift-card-recipient', section: section %}
+        {%- endif -%}
+
+        {%- if gift_wrap != blank and gift_wrap.available and product.id != gift_wrap.id and is_gift_card == false -%}
           <label class="gift-wrap-addon" data-gift-wrap-addon hidden>
             <input type="checkbox" data-gift-wrap value="{{ gift_wrap.selected_or_first_available_variant.id }}">
             <span class="gift-wrap-addon__text">
@@ -353,7 +366,7 @@
           <p class="pdp__express-note" data-express-note hidden></p>
         {%- endif -%}
 
-        {%- render 'pdp-shipping-nudge', variant: current_variant -%}
+        {%- unless is_gift_card -%}{%- render 'pdp-shipping-nudge', variant: current_variant -%}{%- endunless -%}
 
         {%- comment -%}
           Guarantees 1 ("Free remake on engraving errors") and 4 ("Ships in
@@ -363,7 +376,10 @@
           what actually happens to the order.
         {%- endcomment -%}
         <ul class="guarantees">
-          {%- if section.settings.show_engraving or is_bubble_necklace -%}
+          {%- if is_gift_card -%}
+            <li>Redeemable on every piece in the store, engraving included</li>
+            <li>They choose the place, the piece, and the words</li>
+          {%- elsif section.settings.show_engraving or is_bubble_necklace -%}
             {%- if settings.guarantee_1 != blank -%}<li>{{ settings.guarantee_1 }}</li>{%- endif -%}
           {%- else -%}
             <li>30-day returns on unworn items</li>
@@ -372,7 +388,8 @@
             {%- if has_live_preview and settings.guarantee_2 != blank -%}<li>{{ settings.guarantee_2 }}</li>{%- endif -%}
             {%- if settings.guarantee_3 != blank -%}<li>{{ settings.guarantee_3 }}</li>{%- endif -%}
           {%- endif -%}
-          {%- if same_day_shipping -%}
+          {%- if is_gift_card -%}
+          {%- elsif same_day_shipping -%}
             <li>Ships same day when ordered by 12 PM ET</li>
           {%- elsif fast_ship -%}
             <li>In stock — ships in 1–2 business days</li>
@@ -389,7 +406,7 @@
           assign is_set = true
         endif
       -%}
-      {%- if set_product != blank and set_product.available and set_product.id != product.id and is_set == false -%}
+      {%- if set_product != blank and set_product.available and set_product.id != product.id and is_set == false and is_gift_card == false -%}
         <a class="set-upsell" href="{{ set_product.url }}">
           {%- if set_product.featured_image -%}
             <img src="{{ set_product.featured_image | image_url: width: 112 }}" alt="{{ set_product.featured_image.alt | default: set_product.title | escape }}" width="56" height="56" loading="lazy">
@@ -451,6 +468,16 @@
           {%- endif -%}
         {%- endfor -%}
         {%- endunless -%}
+        {%- if is_gift_card -%}
+        <details>
+          <summary>How gift cards work</summary>
+          <div class="accordion-body">
+            <p>Choose an amount, then send it to yourself or straight to the recipient. Scheduled cards arrive by email on the date you pick; otherwise it goes out as soon as your order is placed.</p>
+            <p>The email holds a unique code they enter at checkout. Any balance they don't use stays on the card for their next order.</p>
+            <p>Gift cards are delivered digitally, so there's no shipping. Questions or a lost email? <a href="/pages/contact">Contact us</a> and we'll resend it.</p>
+          </div>
+        </details>
+        {%- else -%}
         <details>
           <summary>Shipping & returns</summary>
           <div class="accordion-body">
@@ -468,6 +495,7 @@
             {%- endif -%}
           </div>
         </details>
+        {%- endif -%}
       </div>
 
     </div>

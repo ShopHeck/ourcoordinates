@@ -1,0 +1,42 @@
+{%- comment -%}
+  Gift card "send to recipient" fields (Shopify's native recipient delivery).
+  Shopify reads these exact property names on gift card line items:
+    __shopify_send_gift_card_to_recipient, Recipient email, Recipient name,
+    Message (≤200 chars), Send on (YYYY-MM-DD, up to 90 days out),
+    __shopify_offset (shopper's timezone offset, set by global.js).
+  The fields are disabled until the box is ticked, so FormData leaves them
+  out and the card is emailed to the buyer as usual.
+  Accepts: section.
+{%- endcomment -%}
+{%- assign gc_id = section.id -%}
+<div class="gc-recipient" data-gc-recipient>
+  <label class="gift-wrap-addon gc-recipient__toggle">
+    <input type="checkbox" data-gc-recipient-toggle
+           name="properties[__shopify_send_gift_card_to_recipient]" value="on">
+    <span class="gift-wrap-addon__text">
+      <strong>Send it straight to them</strong>
+      <em>We email the gift card to your recipient, now or on a date you choose.</em>
+    </span>
+  </label>
+
+  <div class="gc-recipient__fields" data-gc-recipient-fields hidden>
+    <label class="gc-recipient__label" for="GcEmail-{{ gc_id }}">Recipient email <span aria-hidden="true">*</span></label>
+    <input class="gc-recipient__input" type="email" id="GcEmail-{{ gc_id }}"
+           name="properties[Recipient email]" autocomplete="off" required disabled>
+
+    <label class="gc-recipient__label" for="GcName-{{ gc_id }}">Recipient name <span class="gc-recipient__opt">(optional)</span></label>
+    <input class="gc-recipient__input" type="text" id="GcName-{{ gc_id }}"
+           name="properties[Recipient name]" autocomplete="off" disabled>
+
+    <label class="gc-recipient__label" for="GcMessage-{{ gc_id }}">Message <span class="gc-recipient__opt">(optional)</span></label>
+    <textarea class="gc-recipient__input" id="GcMessage-{{ gc_id }}" rows="3" maxlength="200"
+              name="properties[Message]" data-gc-message disabled></textarea>
+    <p class="engrave-help"><span data-gc-count>0</span> / 200</p>
+
+    <label class="gc-recipient__label" for="GcDate-{{ gc_id }}">Send on <span class="gc-recipient__opt">(optional — leave blank to send now)</span></label>
+    <input class="gc-recipient__input" type="date" id="GcDate-{{ gc_id }}"
+           name="properties[Send on]" pattern="\d{4}-\d{2}-\d{2}" data-gc-date disabled>
+
+    <input type="hidden" name="properties[__shopify_offset]" value="" data-gc-offset disabled>
+  </div>
+</div>
