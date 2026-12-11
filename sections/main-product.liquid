@@ -355,13 +355,30 @@
 
         {%- render 'pdp-shipping-nudge', variant: current_variant -%}
 
+        {%- comment -%}
+          Guarantees 1 ("Free remake on engraving errors") and 4 ("Ships in
+          7–10 business days") describe engraved, made-to-order pieces. On
+          non-engraved or in-stock products they contradicted the shipline
+          ("ships in 1–2 business days"), so those PDPs get lines that match
+          what actually happens to the order.
+        {%- endcomment -%}
         <ul class="guarantees">
-          {%- if settings.guarantee_1 != blank -%}<li>{{ settings.guarantee_1 }}</li>{%- endif -%}
+          {%- if section.settings.show_engraving or is_bubble_necklace -%}
+            {%- if settings.guarantee_1 != blank -%}<li>{{ settings.guarantee_1 }}</li>{%- endif -%}
+          {%- else -%}
+            <li>30-day returns on unworn items</li>
+          {%- endif -%}
           {%- if section.settings.show_engraving and is_bubble_necklace == false -%}
             {%- if has_live_preview and settings.guarantee_2 != blank -%}<li>{{ settings.guarantee_2 }}</li>{%- endif -%}
             {%- if settings.guarantee_3 != blank -%}<li>{{ settings.guarantee_3 }}</li>{%- endif -%}
           {%- endif -%}
-          {%- if settings.guarantee_4 != blank -%}<li>{{ settings.guarantee_4 }}</li>{%- endif -%}
+          {%- if same_day_shipping -%}
+            <li>Ships same day when ordered by 12 PM ET</li>
+          {%- elsif fast_ship -%}
+            <li>In stock — ships in 1–2 business days</li>
+          {%- elsif settings.guarantee_4 != blank -%}
+            <li>{{ settings.guarantee_4 }}</li>
+          {%- endif -%}
         </ul>
       {%- endform -%}
 
