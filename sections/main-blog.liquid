@@ -2,24 +2,63 @@
   <div class="page-width">
     <p class="coord-eyebrow">Journal</p>
     <h1>{{ blog.title }}</h1>
+
+    {%- liquid
+      assign curated_tags = "Engraving Ideas,Valentine's Day,Anniversary,Mother's Day,Graduation,Long Distance,Coordinates" | split: ','
+      assign has_curated_tags = false
+      for tag_name in curated_tags
+        if blog.all_tags contains tag_name
+          assign has_curated_tags = true
+          break
+        endif
+      endfor
+    -%}
+    {%- if has_curated_tags -%}
+      <nav class="blog-filters" aria-label="Filter articles by topic" style="display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0">
+        <a class="btn {% if current_tags %}btn--ghost{% endif %}" href="{{ blog.url }}"{% unless current_tags %} aria-current="page"{% endunless %}>All guides</a>
+        {%- for tag_name in curated_tags -%}
+          {%- if blog.all_tags contains tag_name -%}
+            {%- assign tag_handle = tag_name | handleize -%}
+            {%- assign is_active_tag = false -%}
+            {%- if current_tags contains tag_name -%}
+              {%- assign is_active_tag = true -%}
+            {%- endif -%}
+            <a class="btn {% unless is_active_tag %}btn--ghost{% endunless %}" href="{{ blog.url }}/tagged/{{ tag_handle }}"{% if is_active_tag %} aria-current="page"{% endif %}>{{ tag_name }}</a>
+          {%- endif -%}
+        {%- endfor -%}
+      </nav>
+    {%- endif -%}
+
     {%- paginate blog.articles by 12 -%}
       <div class="product-grid" style="margin-top:28px">
         {%- for article in blog.articles -%}
           <a class="product-card" href="{{ article.url }}">
             <div class="product-card__media">
               {%- if article.image -%}
-                <img src="{{ article.image | image_url: width: 600 }}" alt="{{ article.image.alt | escape }}" loading="lazy" width="{{ article.image.width | at_most: 600 }}" height="{{ article.image.width | at_most: 600 | divided_by: article.image.aspect_ratio | round }}">
+                <img src="{{ article.image | image_url: width: 600 }}" alt="{{ article.image.alt | default: article.title | escape }}" loading="lazy" width="{{ article.image.width | at_most: 600 }}" height="{{ article.image.width | at_most: 600 | divided_by: article.image.aspect_ratio | round }}">
               {%- endif -%}
             </div>
             <p class="product-card__title">{{ article.title }}</p>
             <p class="product-card__price">{{ article.published_at | date: '%b %-d, %Y' }}</p>
+            {%- if article.excerpt != blank -%}
+              <p class="product-card__note">{{ article.excerpt | strip_html | truncate: 115 }}</p>
+            {%- endif -%}
           </a>
         {%- endfor -%}
       </div>
       {%- if paginate.pages > 1 -%}
-        <nav class="pagination">
-          {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}">‹</a>{%- endif -%}
-          {%- if paginate.next -%}<a href="{{ paginate.next.url }}">›</a>{%- endif -%}
+        <nav class="pagination" aria-label="Pagination">
+          {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}" aria-label="Previous page">‹</a>{%- endif -%}
+          {%- for part in paginate.parts -%}
+            {%- if part.is_link -%}
+              <a href="{{ part.url }}">{{ part.title }}</a>
+            {%- elsif part.title == paginate.current_page -%}
+              <span class="current">{{ part.title }}</span>
+            {%- else -%}
+              <span>{{ part.title }}</span>
+            {%- endif -%}
+          {%- endfor -%}
+          {%- if paginate.next -%}<a href="{{ paginate.next.url }}" aria-label="Next page">›</a>{%- endif -%}
         </nav>
       {%- endif -%}
     {%- endpaginate -%}

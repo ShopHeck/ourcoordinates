@@ -14,7 +14,7 @@
     "announcement": {
       "type": "announcement-bar",
       "settings": {
-        "custom_text": "<a href=\"/pages/christmas\" style=\"color:inherit;text-decoration:underline\">Christmas gifts</a> \u00b7 Order by Dec 7 \u00b7 Engraved in the USA \u00b7 ships in 7\u201310 business days"
+        "custom_text": ""
       }
     },
     "header": {
@@ -22,7 +22,7 @@
       "settings": {
         "menu": "main-menu",
         "enable_mega_menu": true,
-        "cta_label": "",
+        "cta_label": "Find a gift",
         "cta_link": "/pages/gift-finder"
       }
     }

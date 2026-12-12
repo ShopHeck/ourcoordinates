@@ -10,12 +10,173 @@
   assign article_body = article_body | replace: '<h1', '<h2' | replace: '</h1>', '</h2>'
   assign article_body = article_body | replace: '<H1', '<H2' | replace: '</H1>', '</H2>'
   assign gift_finder_url = pages['gift-finder'].url | default: '/pages/gift-finder'
+
+  assign article_word_count = article_body | strip_html | strip_newlines | split: ' ' | size
+  assign article_read_minutes = article_word_count | divided_by: 220
+  if article_read_minutes < 1
+    assign article_read_minutes = 1
+  endif
+
+  assign article_has_duplicate_h2 = false
+  assign article_body_trimmed = article_body | strip
+  assign article_title_norm = article.title | strip | downcase
+  if article_body_trimmed contains '</h2>'
+    assign first_h2_chunk = article_body_trimmed | split: '</h2>' | first
+    assign first_h2_prefix = first_h2_chunk | slice: 0, 3 | downcase
+    if first_h2_prefix == '<h2'
+      assign first_h2_text = first_h2_chunk | strip_html | strip | downcase
+      if first_h2_text == article_title_norm
+        assign article_has_duplicate_h2 = true
+      endif
+    endif
+  endif
+
+  assign article_probe = article.handle | append: ' ' | append: article.title | append: ' ' | append: article.tags | join: ' ' | downcase
+  assign featured_handles_csv = ''
+  if article.metafields.custom.featured_products.value != blank
+    for ref in article.metafields.custom.featured_products.value
+      assign ref_handle = ref.handle | default: ref | strip
+      if ref_handle != blank
+        if featured_handles_csv != ''
+          assign featured_handles_csv = featured_handles_csv | append: ','
+        endif
+        assign featured_handles_csv = featured_handles_csv | append: ref_handle
+      endif
+    endfor
+  endif
+
+  assign contextual_collection_handle = ''
+  assign contextual_collection_label = ''
+  if article_probe contains 'long-distance' or article_probe contains 'long distance' or article_probe contains 'deployment' or article_probe contains 'military'
+    assign contextual_collection_handle = 'long-distance'
+    assign contextual_collection_label = 'Shop long-distance gifts'
+    if featured_handles_csv == ''
+      assign featured_handles_csv = 'matching-coordinates-necklaces,magnetic-couples-bracelet-set,coordinates-bracelet-necklace-set'
+    endif
+  elsif article_probe contains 'mother' or article_probe contains 'mom' or article_probe contains 'grandma' or article_probe contains 'grandparent' or article_probe contains 'push present'
+    assign contextual_collection_handle = 'mothers-day-specials'
+    assign contextual_collection_label = 'Shop gifts for Mom'
+    if featured_handles_csv == ''
+      assign featured_handles_csv = 'interlocking-circle-necklace,chain-link-necklace-custom-charms,coordinates-necklace'
+    endif
+  elsif article_probe contains 'valentine' or article_probe contains 'couples' or article_probe contains 'romantic'
+    assign contextual_collection_handle = 'for-couples'
+    assign contextual_collection_label = 'Shop couples gifts'
+    if featured_handles_csv == ''
+      assign featured_handles_csv = 'coordinates-necklace,personalized-heart-pendant-necklace,matching-coordinates-necklaces'
+    endif
+  elsif article_probe contains 'anniversary'
+    assign contextual_collection_handle = 'anniversary'
+    assign contextual_collection_label = 'Shop anniversary jewelry'
+    if featured_handles_csv == ''
+      assign featured_handles_csv = 'coordinates-necklace,star-map-necklace,coordinates-bracelet-necklace-set'
+    endif
+  elsif article_probe contains 'proposal' or article_probe contains 'engagement'
+    assign contextual_collection_handle = 'proposal'
+    assign contextual_collection_label = 'Shop proposal keepsakes'
+    if featured_handles_csv == ''
+      assign featured_handles_csv = 'personalized-lock-necklace,star-map-necklace,matching-coordinates-necklaces'
+    endif
+  elsif article_probe contains 'wedding' or article_probe contains 'vow'
+    assign contextual_collection_handle = 'wedding-gifts'
+    assign contextual_collection_label = 'Shop wedding keepsakes'
+    if featured_handles_csv == ''
+      assign featured_handles_csv = 'coordinates-necklace,personalized-couple-rings,coordinates-bracelet'
+    endif
+  elsif article_probe contains 'graduation' or article_probe contains 'college' or article_probe contains 'moving'
+    assign contextual_collection_handle = 'new-beginnings'
+    assign contextual_collection_label = 'Shop graduation & new beginnings'
+    if featured_handles_csv == ''
+      assign featured_handles_csv = 'coordinates-necklace,coordinates-keychain,dainty-compass-charm-bracelet'
+    endif
+  elsif article_probe contains 'bracelet' or article_probe contains 'cuff'
+    assign contextual_collection_handle = 'coordinates-bracelets'
+    assign contextual_collection_label = 'Shop coordinates bracelets'
+    if featured_handles_csv == ''
+      assign featured_handles_csv = 'coordinates-bracelet,engraved-cuff-bracelet,leather-coordinate-bracelet'
+    endif
+  elsif article_probe contains 'ring'
+    assign contextual_collection_handle = 'rings'
+    assign contextual_collection_label = 'Shop engraved rings'
+    if featured_handles_csv == ''
+      assign featured_handles_csv = 'coordinates-flat-band-ring,coordinates-flat-band-ring-mens,personalized-couple-rings'
+    endif
+  elsif article_probe contains 'dog-tag' or article_probe contains 'dog tag' or article_probe contains 'for him' or article_probe contains 'husband' or article_probe contains 'boyfriend'
+    assign contextual_collection_handle = 'mens'
+    assign contextual_collection_label = "Shop men's engraved jewelry"
+    if featured_handles_csv == ''
+      assign featured_handles_csv = 'coordinates-dog-tag,leather-coordinate-bracelet,coordinates-flat-band-ring-mens'
+    endif
+  elsif article_probe contains 'star-map' or article_probe contains 'star map'
+    assign contextual_collection_handle = 'coordinates-necklaces'
+    assign contextual_collection_label = 'Shop star map & coordinates necklaces'
+    if featured_handles_csv == ''
+      assign featured_handles_csv = 'star-map-necklace,coordinates-necklace,matching-coordinates-necklaces'
+    endif
+  elsif article_probe contains 'keychain'
+    assign contextual_collection_handle = 'coordinates-collection'
+    assign contextual_collection_label = 'Shop coordinates keepsakes'
+    if featured_handles_csv == ''
+      assign featured_handles_csv = 'coordinates-keychain,personalized-dog-tag-keychain,coordinates-necklace-keychain-set'
+    endif
+  else
+    assign contextual_collection_handle = 'coordinates-collection'
+    assign contextual_collection_label = 'Shop coordinates jewelry'
+    if featured_handles_csv == ''
+      assign featured_handles_csv = 'coordinates-necklace,flat-bar-coordinates-choker-style-necklace,coordinates-bracelet'
+    endif
+  endif
+
+  assign featured_handles = featured_handles_csv | split: ','
+  assign show_live_product_strip = true
+  if article_body contains 'viktor-img-start'
+    assign show_live_product_strip = false
+  endif
+
+  capture live_featured_cards
+    assign live_featured_count = 0
+    if show_live_product_strip
+      for fp_handle in featured_handles
+        if live_featured_count >= 3
+          break
+        endif
+        assign fp_clean = fp_handle | strip
+        assign fp = all_products[fp_clean]
+        if fp != blank and fp.available
+          render 'product-card', card_product: fp
+          assign live_featured_count = live_featured_count | plus: 1
+        endif
+      endfor
+    endif
+  endcapture
+
+  assign shop_cta_url = routes.all_products_collection_url
+  assign shop_cta_label = 'Shop coordinates jewelry'
+  if contextual_collection_handle != blank and collections[contextual_collection_handle] != blank and collections[contextual_collection_handle].products_count > 0
+    assign shop_cta_url = collections[contextual_collection_handle].url
+    assign shop_cta_label = contextual_collection_label
+  endif
+
+  assign article_image_url = ''
+  if article.image
+    assign raw_article_image = article.image | image_url: width: 1200
+    assign img_prefix = raw_article_image | slice: 0, 2
+    if img_prefix == '//'
+      assign article_image_url = raw_article_image | prepend: 'https:'
+    else
+      assign article_image_url = raw_article_image
+    endif
+  endif
 -%}
 
 <article class="article-page section">
   <div class="page-width page-narrow article-page__inner">
     <header class="article-page__header">
-      <p class="coord-eyebrow">{{ article.published_at | date: '%B %-d, %Y' }}</p>
+      <p class="coord-eyebrow">
+        {{ article.published_at | date: '%B %-d, %Y' }}
+        <span aria-hidden="true">&middot;</span>
+        {{ article_read_minutes }} min read
+      </p>
       <h1>{{ article.title }}</h1>
     </header>
     {%- if article.image -%}
@@ -31,16 +192,34 @@
       >
     {%- endif -%}
 
+    <nav class="article-toc" data-article-toc aria-label="In this guide" hidden>
+      <p class="coord-eyebrow article-toc__label">In this guide</p>
+      <ol class="article-toc__list" data-article-toc-list></ol>
+    </nav>
+
     <!-- article-audit-content:start -->
-    <div class="rte article-page__content{% if article_had_embedded_h1 %} article-page__content--normalized-h1{% endif %}" data-article-content>{{ article_body }}</div>
+    <div class="rte article-page__content{% if article_had_embedded_h1 %} article-page__content--normalized-h1{% endif %}{% if article_has_duplicate_h2 %} article-page__content--duplicate-h2{% endif %}" data-article-content>{{ article_body }}</div>
     <!-- article-audit-content:end -->
+
+    {%- if live_featured_count > 0 -%}
+      <section class="article-products" aria-labelledby="article-products-title">
+        <div class="article-products__head">
+          <p class="coord-eyebrow">Live prices &middot; Free engraving</p>
+          <h2 id="article-products-title">Shop the pieces in this guide</h2>
+        </div>
+        <div class="product-grid article-products__grid">{{ live_featured_cards }}</div>
+      </section>
+    {%- endif -%}
 
     <aside class="article-shop-path" aria-labelledby="article-shop-path-title">
       <p class="coord-eyebrow">Keep the place close</p>
       <h2 id="article-shop-path-title">Turn a meaningful location into something you can wear</h2>
-      <p>Choose the place and the piece. We’ll help translate your story into a personalized engraving.</p>
+      <p>Choose the place and the piece. Preview your engraving live on the product page before we engrave it in the USA.</p>
       <div class="article-shop-path__actions">
-        <a class="btn" href="{{ routes.all_products_collection_url }}">Shop coordinates jewelry</a>
+        <a class="btn" href="{{ shop_cta_url }}">{{ shop_cta_label }}</a>
+        {%- if shop_cta_url != routes.all_products_collection_url -%}
+          <a class="article-text-link" href="{{ routes.all_products_collection_url }}">Browse all jewelry <span aria-hidden="true">→</span></a>
+        {%- endif -%}
         <a class="article-text-link" href="{{ gift_finder_url }}">Find the right gift <span aria-hidden="true">→</span></a>
       </div>
     </aside>
@@ -105,6 +284,36 @@
     </section>
   {%- endif -%}
 </article>
+
+<script>
+(function(){
+  var body = document.querySelector('[data-article-content]');
+  var toc = document.querySelector('[data-article-toc]');
+  var list = document.querySelector('[data-article-toc-list]');
+  if (!body || !toc || !list) return;
+  var headings = Array.prototype.slice.call(body.querySelectorAll('h2')).filter(function(h){
+    if (getComputedStyle(h).display === 'none') return false;
+    var text = (h.textContent || '').trim();
+    return text.length > 0 && text.length < 110;
+  });
+  if (headings.length < 4) return;
+  var seen = {};
+  headings.forEach(function(h, idx){
+    var text = h.textContent.trim();
+    var slug = h.id || text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || ('section-' + (idx + 1));
+    if (seen[slug]) { seen[slug] += 1; slug = slug + '-' + seen[slug]; } else { seen[slug] = 1; }
+    h.id = slug;
+    var li = document.createElement('li');
+    var a = document.createElement('a');
+    a.href = '#' + slug;
+    a.textContent = text;
+    li.appendChild(a);
+    list.appendChild(li);
+  });
+  toc.hidden = false;
+})();
+</script>
+
 {%- comment -%} ── BlogPosting JSON-LD Schema ── {%- endcomment -%}
 <script type="application/ld+json">
 {
@@ -113,21 +322,32 @@
   "headline": {{ article.title | json }},
   "datePublished": "{{ article.published_at | date: '%Y-%m-%dT%H:%M:%S%z' }}",
   "dateModified": "{{ article.updated_at | date: '%Y-%m-%dT%H:%M:%S%z' }}",
+  "inLanguage": "{{ request.locale.iso_code }}",
   {%- if article.excerpt != blank -%}
   "description": {{ article.excerpt | strip_html | truncate: 300 | json }},
   {%- endif -%}
-  {%- if article.image -%}
+  {%- if article_image_url != blank -%}
   "image": {
     "@type": "ImageObject",
-    "url": "{{ article.image | image_url: width: 1200 }}"
+    "url": {{ article_image_url | json }}
   },
   {%- endif -%}
   "author": {
+    {%- assign author_down = article.author | downcase -%}
+    {%- if author_down contains 'michael' or author_down contains 'heckert' -%}
     "@type": "Person",
-    "name": {{ article.author | json }}
+    "name": {{ article.author | json }},
+    "url": "{{ shop.url }}/pages/about-michael-heckert-founder-creator"
+    {%- else -%}
+    "@type": "Organization",
+    "@id": "{{ shop.url }}/#organization",
+    "name": {{ article.author | default: shop.name | json }},
+    "url": "{{ shop.url }}"
+    {%- endif -%}
   },
   "publisher": {
     "@type": "Organization",
+    "@id": "{{ shop.url }}/#organization",
     "name": {{ shop.name | json }},
     "url": "{{ shop.url }}",
     "logo": {
@@ -139,9 +359,10 @@
     "@type": "WebPage",
     "@id": "{{ shop.url }}{{ article.url }}"
   },
-  "wordCount": {{ article.content | strip_html | split: ' ' | size }}
+  "wordCount": {{ article_word_count }}
 }
 </script>
+{%- render 'article-faq-schema', article: article, article_body: article_body -%}
 
 {% schema %}
 { "name": "Article", "settings": [] }

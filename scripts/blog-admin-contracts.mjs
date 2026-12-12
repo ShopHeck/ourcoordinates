@@ -59,3 +59,74 @@ export function validateArticleUpdate(update) {
 
   return { errors, metrics: { titleLength: title.length, summaryLength: summary.length, wordCount, h2Count, commercialLinks, relatedLinks } };
 }
+
+export function extractFaqPairs(body = '') {
+  const pairs = [];
+  const h3Regex = /<h3\b[^>]*>([\s\S]*?)<\/h3>([\s\S]*?)(?=<h[23]\b|$)/gi;
+  for (const match of body.matchAll(h3Regex)) {
+    const q = stripHtml(match[1]);
+    const a = stripHtml(match[2]);
+    if (q.endsWith('?') && a.length >= 20) {
+      pairs.push({ q, a });
+    }
+  }
+  return pairs;
+}
+
+export function validateNewArticle(article) {
+  const errors = [];
+  const handle = String(article.handle || '').trim();
+  const title = stripHtml(article.title || '');
+  const seoTitle = stripHtml(article.seoTitle || article.title || '');
+  const summary = stripHtml(article.summary || '');
+  const body = String(article.body || '');
+  const bodyText = stripHtml(body);
+  const wordCount = bodyText ? bodyText.split(/\s+/).length : 0;
+  const h2Matches = [...body.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)];
+  const h2Count = h2Matches.length;
+  const commercialLinks = new Set([
+    ...body.matchAll(/href=["'][^"']*\/(?:products|collections)\/[^"'#?]+/gi)
+  ].map((m) => m[0])).size;
+  const relatedLinks = new Set([
+    ...body.matchAll(/href=["'][^"']*\/blogs\/[^"'#?]+/gi)
+  ].map((m) => m[0])).size;
+  const faqs = extractFaqPairs(body);
+  const tags = Array.isArray(article.tags) ? article.tags : [];
+
+  if (!handle || !/^[a-z0-9-]+$/.test(handle)) errors.push(`invalid handle "${handle}"`);
+  if (/\b202\d\b/.test(handle)) errors.push(`handle "${handle}" should be evergreen without a year`);
+  if (title.length < 25 || title.length > 78) errors.push(`title length ${title.length} outside 25-78`);
+  if (seoTitle.length < 30 || seoTitle.length > 65) errors.push(`seoTitle length ${seoTitle.length} outside 30-65`);
+  if (summary.length < 115 || summary.length > 160) errors.push(`summary length ${summary.length} outside 115-160`);
+  if (wordCount < 1050) errors.push(`body has only ${wordCount} words (min 1050)`);
+  if (h2Count < 5) errors.push(`body has only ${h2Count} H2 headings (min 5)`);
+  if (h2Matches.length && stripHtml(h2Matches[0][1]).toLowerCase() === title.toLowerCase()) {
+    errors.push('opening H2 duplicates article title');
+  }
+  if (commercialLinks < 3) errors.push(`body has only ${commercialLinks} product/collection links (min 3)`);
+  if (relatedLinks < 2) errors.push(`body has only ${relatedLinks} related blog links (min 2)`);
+  if (faqs.length < 4) errors.push(`body has only ${faqs.length} FAQ Q&A pairs (min 4)`);
+  if (/<h1\b/i.test(body)) errors.push('body contains an H1');
+  if (/<script\b/i.test(body)) errors.push('body contains an inline <script> tag (FAQ schema is rendered by theme Liquid)');
+  if (/guaranteed photo proof|guarantee(?:d)?[^.]{0,40}photo proof|photo proof[^.]{0,50}before (?:your )?(?:order|gift|piece) ships?/i.test(bodyText)) {
+    errors.push('body contains a photo-proof guarantee');
+  }
+  if (!tags.some((t) => t === 'Engraving Ideas' || t === 'Gift Guide')) {
+    errors.push('tags must include "Engraving Ideas" or "Gift Guide"');
+  }
+
+  return {
+    errors,
+    metrics: {
+      handle,
+      titleLength: title.length,
+      seoTitleLength: seoTitle.length,
+      summaryLength: summary.length,
+      wordCount,
+      h2Count,
+      commercialLinks,
+      relatedLinks,
+      faqCount: faqs.length
+    }
+  };
+}

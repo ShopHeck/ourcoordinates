@@ -1,0 +1,110 @@
+{%- comment -%}
+  article-faq-schema.liquid
+  Emits valid FAQPage JSON-LD for blog articles from visible FAQ markup or an
+  optional article.metafields.custom.faq_json metafield.
+  Supports:
+    1. Structured metafield: article.metafields.custom.faq_json (array of {q, a})
+    2. Heading Q&As: <h3>Question?</h3><p>Answer...</p>
+    3. Inline Q&As under an FAQ heading: <p><strong>Question?</strong> Answer...</p>
+  Purely additive: emits JSON-LD only, renders no visible markup.
+{%- endcomment -%}
+{%- liquid
+  assign faq_items_json = ''
+  assign faq_source_html = article_body | default: article.content
+
+  if article.metafields.custom.faq_json.value != blank
+    for item in article.metafields.custom.faq_json.value
+      assign faq_q = item.q | default: item.question | strip_html | strip
+      assign faq_a = item.a | default: item.answer | strip_html | strip | strip_newlines
+      if faq_q != blank and faq_a != blank
+        capture faq_entry
+          echo '{"@type":"Question","name":'
+          echo faq_q | json
+          echo ',"acceptedAnswer":{"@type":"Answer","text":'
+          echo faq_a | json
+          echo '}}'
+        endcapture
+        if faq_items_json != ''
+          assign faq_items_json = faq_items_json | append: ','
+        endif
+        assign faq_items_json = faq_items_json | append: faq_entry
+      endif
+    endfor
+  endif
+
+  if faq_items_json == '' and faq_source_html != blank
+    assign faq_clean = faq_source_html | split: '<!--viktor-img-start-->' | first | split: '<!--viktor-related-start-->' | first
+
+    if faq_clean contains '?</h3>'
+      assign h3_chunks = faq_clean | split: '<h3'
+      for chunk in h3_chunks offset: 1
+        assign after_open = chunk | split: '>'
+        assign rest_after_open = chunk | remove_first: after_open.first | remove_first: '>'
+        assign h3_parts = rest_after_open | split: '</h3>'
+        if h3_parts.size < 2
+          continue
+        endif
+        assign faq_q = h3_parts.first | strip_html | strip | strip_newlines
+        assign faq_q_last = faq_q | slice: -1, 1
+        if faq_q_last != '?'
+          continue
+        endif
+        assign faq_a = h3_parts.last | split: '<h2' | first | split: '<h3' | first | strip_html | strip | strip_newlines
+        if faq_a == blank
+          continue
+        endif
+        capture faq_entry
+          echo '{"@type":"Question","name":'
+          echo faq_q | json
+          echo ',"acceptedAnswer":{"@type":"Answer","text":'
+          echo faq_a | json
+          echo '}}'
+        endcapture
+        if faq_items_json != ''
+          assign faq_items_json = faq_items_json | append: ','
+        endif
+        assign faq_items_json = faq_items_json | append: faq_entry
+      endfor
+    endif
+
+    if faq_items_json == '' and faq_clean contains 'Frequently Asked Questions'
+      assign faq_tail = faq_clean | split: 'Frequently Asked Questions' | last
+      assign p_chunks = faq_tail | split: '<p'
+      for chunk in p_chunks offset: 1
+        assign p_body = chunk | split: '</p>' | first
+        if p_body contains '?</strong>'
+          assign strong_parts = p_body | split: '<strong>'
+          if strong_parts.size < 2
+            continue
+          endif
+          assign qa_parts = strong_parts.last | split: '</strong>'
+          if qa_parts.size < 2
+            continue
+          endif
+          assign faq_q = qa_parts.first | strip_html | strip | strip_newlines
+          assign faq_q_last = faq_q | slice: -1, 1
+          assign faq_a = qa_parts.last | strip_html | strip | strip_newlines
+          if faq_q_last != '?' or faq_a == blank
+            continue
+          endif
+          capture faq_entry
+            echo '{"@type":"Question","name":'
+            echo faq_q | json
+            echo ',"acceptedAnswer":{"@type":"Answer","text":'
+            echo faq_a | json
+            echo '}}'
+          endcapture
+          if faq_items_json != ''
+            assign faq_items_json = faq_items_json | append: ','
+          endif
+          assign faq_items_json = faq_items_json | append: faq_entry
+        endif
+      endfor
+    endif
+  endif
+-%}
+{%- if faq_items_json != '' -%}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","url":"{{ shop.url }}{{ article.url }}","mainEntity":[{{ faq_items_json }}]}
+</script>
+{%- endif -%}

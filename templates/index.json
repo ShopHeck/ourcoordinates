@@ -24,7 +24,7 @@
         "cta1_link": "shopify://collections/best-sellers",
         "cta2_label": "Find a gift",
         "cta2_link": "shopify://pages/gift-finder",
-        "ship_line": "<a href=\"/pages/christmas\" style=\"color:inherit;text-decoration:underline\">Christmas gifts</a> · Order by Dec 7 · Engraved in the USA · ships in 7–10 business days",
+        "ship_line": "Engraved to order in the USA · ships in 7–10 business days · Free US shipping over $50",
         "height": 60,
         "color_bg": "#fff9ef",
         "color_text": "#795e3f"

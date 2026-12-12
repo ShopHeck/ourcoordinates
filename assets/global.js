@@ -295,6 +295,22 @@ function productPersonalizationPending(form) {
       render();
     }
 
+    /* ?engrave= URL prefill from engraving guides and gift links */
+    try {
+      var prefillRaw = new URLSearchParams(window.location.search).get('engrave');
+      if (prefillRaw) {
+        var prefillText = prefillRaw.trim();
+        var targetInput = root.querySelector('[data-engrave-input], [data-engrave-input-side="1"]');
+        if (prefillText && targetInput && !targetInput.value.trim()) {
+          if (targetInput.maxLength > 0) prefillText = prefillText.slice(0, targetInput.maxLength);
+          targetInput.value = prefillText;
+          setTimeout(function () {
+            targetInput.dispatchEvent(new Event('input', { bubbles: true }));
+          }, 0);
+        }
+      }
+    } catch (_) {}
+
     /* require engraving before add-to-cart when marked required */
     if (form) {
       addProductFormSubmitListener(form, function (e) {
