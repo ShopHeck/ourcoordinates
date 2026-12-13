@@ -77,11 +77,38 @@ if (validateOnly) {
 }
 
 const store = (process.env.SHOPIFY_STORE || '').replace(/^https?:\/\//, '').replace(/\/$/, '');
-const token = process.env.SHOPIFY_ADMIN_ACCESS_TOKEN;
+const clientId = process.env.SHOPIFY_CLIENT_ID;
+const clientSecret = process.env.SHOPIFY_CLIENT_SECRET;
+let token = process.env.SHOPIFY_ADMIN_ACCESS_TOKEN;
 const version = process.env.SHOPIFY_API_VERSION || '2026-07';
 
-if (!store || !token) {
-  throw new Error('Set SHOPIFY_STORE and SHOPIFY_ADMIN_ACCESS_TOKEN (or pass --validate-only for offline checks).');
+if (!store || (!token && !(clientId && clientSecret))) {
+  throw new Error(
+    'Set SHOPIFY_STORE and either SHOPIFY_ADMIN_ACCESS_TOKEN (shpat_...) or SHOPIFY_CLIENT_ID + SHOPIFY_CLIENT_SECRET (or pass --validate-only for offline checks).'
+  );
+}
+
+if (token && token.startsWith('shptka_')) {
+  throw new Error(
+    'SHOPIFY_ADMIN_ACCESS_TOKEN starts with "shptka_" (Theme Access token), which Shopify blocks from Admin GraphQL API requests. Use an Admin API token (shpat_...) or Dev Dashboard SHOPIFY_CLIENT_ID + SHOPIFY_CLIENT_SECRET with read_content/write_content scopes.'
+  );
+}
+
+if (!token && clientId && clientSecret) {
+  const tokenRes = await fetch(`https://${store}/admin/oauth/access_token`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      grant_type: 'client_credentials',
+      client_id: clientId,
+      client_secret: clientSecret
+    })
+  });
+  const tokenPayload = await tokenRes.json();
+  if (!tokenRes.ok || !tokenPayload.access_token) {
+    throw new Error(`Failed to exchange Shopify client credentials: ${JSON.stringify(tokenPayload)}`);
+  }
+  token = tokenPayload.access_token;
 }
 
 async function graphql(query, variables = {}) {
