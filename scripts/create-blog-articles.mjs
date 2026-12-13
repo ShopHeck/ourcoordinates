@@ -97,16 +97,26 @@ if (token && token.startsWith('shptka_')) {
 if (!token && clientId && clientSecret) {
   const tokenRes = await fetch(`https://${store}/admin/oauth/access_token`, {
     method: 'POST',
-    headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    headers: {
+      accept: 'application/json',
+      'content-type': 'application/x-www-form-urlencoded'
+    },
     body: new URLSearchParams({
       grant_type: 'client_credentials',
       client_id: clientId,
       client_secret: clientSecret
     })
   });
-  const tokenPayload = await tokenRes.json();
+  const rawBody = await tokenRes.text();
+  let tokenPayload;
+  try {
+    tokenPayload = JSON.parse(rawBody);
+  } catch {
+    const title = rawBody.match(/<title>([^<]+)<\/title>/i)?.[1]?.trim() || rawBody.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 200);
+    throw new Error(`Shopify OAuth returned HTTP ${tokenRes.status} (non-JSON): ${title}. Ensure this app is installed on ${store} and supports client_credentials (Dev Dashboard custom app).`);
+  }
   if (!tokenRes.ok || !tokenPayload.access_token) {
-    throw new Error(`Failed to exchange Shopify client credentials: ${JSON.stringify(tokenPayload)}`);
+    throw new Error(`Failed to exchange Shopify client credentials (HTTP ${tokenRes.status}): ${JSON.stringify(tokenPayload)}`);
   }
   token = tokenPayload.access_token;
 }
