@@ -49,7 +49,7 @@
         <p class="vday-buy__price">
           {{ v.price | money }}
           {%- if v.compare_at_price > v.price %} <s><span class="visually-hidden">Was </span>{{ v.compare_at_price | money }}</s>{% endif %}
-          <span>{{ section.settings.price_note }}</span>
+          <span class="vday-buy__note">{{ section.settings.price_note }}</span>
         </p>
 
         {%- form 'product', p, data-product-form: '' -%}

@@ -23,7 +23,7 @@
 .vday-buy__lede{margin:0 0 20px;max-width:46ch;color:var(--c-graphite)}
 .vday-buy__price{display:flex;align-items:baseline;gap:10px;margin:0 0 20px;font-family:var(--f-display);font-size:1.7rem;line-height:1}
 .vday-buy__price s{font-size:1.05rem;color:var(--c-ink-soft)}
-.vday-buy__price span{font-family:var(--f-body);font-size:.9rem;color:var(--c-ink-soft)}
+.vday-buy__price .vday-buy__note{font-family:var(--f-body);font-size:.9rem;color:var(--c-ink-soft)}
 .vday fieldset{border:0;margin:0 0 20px;padding:0;min-width:0}
 .vday legend{padding:0;margin-bottom:10px;font-weight:600;font-size:.94rem}
 .vday legend span{font-weight:400}
