@@ -120,6 +120,12 @@
           assign occasion_ts = settings.occasion_date | date: '%s' | plus: 0
           assign lead_seconds = prod_seconds | plus: transit_seconds | plus: 259200
           assign order_by_ts = occasion_ts | minus: lead_seconds
+          comment
+            The announcement bar quotes this cutoff, so the two must agree.
+          endcomment
+          if settings.holiday_engraved_cutoff != blank
+            assign order_by_ts = settings.holiday_engraved_cutoff | date: '%s' | plus: 86399
+          endif
         -%}
         {%- if occasion_ts > ships_by and order_by_ts >= ships_by -%}
           <p class="pdp__occasion">
@@ -132,7 +138,8 @@
 
       {%- capture holiday_pdp -%}{%- render 'holiday-phase', context: 'pdp', fast_product: fast_ship -%}{%- endcapture -%}
       {%- assign holiday_pdp = holiday_pdp | strip -%}
-      {%- if holiday_pdp != blank and is_bubble_necklace == false and is_gift_card == false -%}
+      {%- comment -%} Same-day pieces ship later than the general in-stock cutoff, so its dates would be wrong for them. {%- endcomment -%}
+      {%- if holiday_pdp != blank and is_bubble_necklace == false and is_gift_card == false and same_day_shipping != true -%}
         <p class="pdp__occasion">
           <span class="pdp__occasion-dot" aria-hidden="true">◆</span>
           {{ holiday_pdp }}

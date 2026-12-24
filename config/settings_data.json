@@ -50,10 +50,13 @@
         "settings": {}
       }
     },
-    "occasion_label": "Christmas",
-    "occasion_date": "2026-12-25",
-    "holiday_engraved_cutoff": "2026-12-07",
-    "holiday_fast_cutoff": "2026-12-17",
+    "occasion_label": "Valentine’s Day",
+    "occasion_date": "2027-02-14",
+    "holiday_engraved_cutoff": "2027-01-22",
+    "holiday_fast_cutoff": "2027-02-03",
+    "occasion_url": "/pages/valentines-day-magnetic-bracelets",
+    "last_call_text": "magnetic couple bracelets",
+    "last_call_cutoff": "2027-02-09",
     "fast_ship_url": "/collections/ships-fast",
     "gift_card_url": "/products/gift-card"
   }
