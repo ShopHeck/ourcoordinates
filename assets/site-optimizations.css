@@ -1016,3 +1016,8 @@
     transition: none;
   }
 }
+
+/* Inputs keep an intrinsic width inside flex rows, which pushed Subscribe
+   past the screen edge on phones. */
+.newsletter input[type="email"] { min-width: 0; }
+.newsletter .btn { flex: none; }
