@@ -144,3 +144,11 @@ test('help and product delivery copy share confirmed facts without overriding th
   });
   checkTranslations(locale);
 });
+
+test('the header button is hidden on phones so the cart link stays on screen', () => {
+  // `.site-header__actions a` sets display, so a bare `.site-header__cta` rule loses to it.
+  for (const file of ['sections/header.liquid', 'snippets/critical-css.liquid']) {
+    const css = readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8');
+    assert.match(css, /\.site-header__actions \.site-header__cta\s*{\s*display:\s*none/, file);
+  }
+});
