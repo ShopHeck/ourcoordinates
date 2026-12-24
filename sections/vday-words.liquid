@@ -1,0 +1,42 @@
+{%- comment -%} Only quote real, published reviews of this product, word for word. {%- endcomment -%}
+{{ 'vday.css' | asset_url | stylesheet_tag }}
+<section class="vday vday-words section">
+  <div class="page-width vday-words__grid">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(max-width: 860px) 100vw, 560px', widths: '400, 600, 900, 1200' }}
+    {%- endif -%}
+    <div>
+      <h2 class="visually-hidden">{{ section.settings.heading }}</h2>
+      {%- for block in section.blocks -%}
+        <figure {{ block.shopify_attributes }}>
+          <blockquote>“{{ block.settings.quote }}”</blockquote>
+          <figcaption>{{ block.settings.name }}</figcaption>
+        </figure>
+      {%- endfor -%}
+      {%- if section.settings.link != blank -%}<a href="{{ section.settings.link }}">{{ section.settings.link_label }}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Valentine's: reviews",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading (screen readers)", "default": "What customers say" },
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Read every review" },
+    { "type": "url", "id": "link", "label": "Link" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "textarea", "id": "quote", "label": "Quote", "info": "Word for word from a published review." },
+        { "type": "text", "id": "name", "label": "Name" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Valentine's: reviews" }]
+}
+{% endschema %}

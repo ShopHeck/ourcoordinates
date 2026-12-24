@@ -1,0 +1,49 @@
+{%- comment -%}
+  One product photo shown as two halves that pull apart and snap back at the
+  clasp. The photo must have the magnet near its center; "seam" sets the cut.
+{%- endcomment -%}
+{{ 'vday.css' | asset_url | stylesheet_tag }}
+<section class="vday vday-snap" data-vday-snap>
+  <div class="page-width">
+    <h2 class="vday-snap__head">{{ section.settings.heading }}</h2>
+    {%- if section.settings.image != blank -%}
+      <div class="vday-snap__stage" data-vday-stage style="--seam:{{ section.settings.seam }}%">
+        <div class="vday-snap__half vday-snap__half--l">
+          {{ section.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(max-width: 960px) 100vw, 940px', widths: '600, 900, 1200' }}
+        </div>
+        <div class="vday-snap__half vday-snap__half--r" aria-hidden="true">
+          {{ section.settings.image | image_url: width: 1200 | image_tag: alt: '', loading: 'lazy', sizes: '(max-width: 960px) 100vw, 940px', widths: '600, 900, 1200' }}
+        </div>
+      </div>
+    {%- endif -%}
+    <div class="vday-snap__pair">
+      <div><h3>{{ section.settings.left_title }}</h3><p>{{ section.settings.left_text }}</p></div>
+      <div><h3>{{ section.settings.right_title }}</h3><p>{{ section.settings.right_text }}</p></div>
+    </div>
+    <div class="vday-snap__foot">
+      <button type="button" class="btn btn--line" data-vday-toggle hidden
+              data-apart="{{ section.settings.apart_label | escape }}"
+              data-together="{{ section.settings.together_label | escape }}">{{ section.settings.apart_label }}</button>
+      {%- if section.settings.note != blank -%}<p>{{ section.settings.note }}</p>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Valentine's: magnet snap",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "One wears the mountain. One wears the wave." },
+    { "type": "image_picker", "id": "image", "label": "Photo of the joined pair", "info": "White background, clasp near the center." },
+    { "type": "range", "id": "seam", "label": "Where the magnet splits", "min": 40, "max": 60, "step": 0.5, "unit": "%", "default": 49.5 },
+    { "type": "text", "id": "left_title", "label": "Left title" },
+    { "type": "textarea", "id": "left_text", "label": "Left text" },
+    { "type": "text", "id": "right_title", "label": "Right title" },
+    { "type": "textarea", "id": "right_text", "label": "Right text" },
+    { "type": "text", "id": "apart_label", "label": "Button when joined", "default": "Pull them apart" },
+    { "type": "text", "id": "together_label", "label": "Button when apart", "default": "Bring them together" },
+    { "type": "textarea", "id": "note", "label": "Note" }
+  ],
+  "presets": [{ "name": "Valentine's: magnet snap" }]
+}
+{% endschema %}
