@@ -1,0 +1,38 @@
+{{ 'vday.css' | asset_url | stylesheet_tag }}
+<section class="vday vday-faq section">
+  <div class="page-width vday-faq__grid">
+    <div>
+      <h2>{{ section.settings.heading }}</h2>
+      {%- if section.settings.button != blank -%}<a class="btn" href="#buy">{{ section.settings.button }}</a>{%- endif -%}
+    </div>
+    <div>
+      {%- for block in section.blocks -%}
+        <details {{ block.shopify_attributes }}>
+          <summary>{{ block.settings.question }}</summary>
+          <div class="rte">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Valentine's: questions",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Before you order" },
+    { "type": "text", "id": "button", "label": "Button (jumps to buy box)" }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question" },
+        { "type": "richtext", "id": "answer", "label": "Answer" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Valentine's: questions" }]
+}
+{% endschema %}

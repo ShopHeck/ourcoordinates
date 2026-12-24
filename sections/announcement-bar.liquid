@@ -4,7 +4,7 @@
 {%- endcomment -%}
 {%- capture holiday_line -%}{%- render 'holiday-phase', context: 'bar' -%}{%- endcapture -%}{%- assign holiday_line = holiday_line | strip -%}
 <div class="announcement">
-  {%- if product.handle == 'magnetic-couples-bracelet-set' -%}
+  {%- if product.handle == 'magnetic-couples-bracelet-set' or template == 'page.valentines-magnetic' -%}
     <strong>{{ settings.shipping_promise }}</strong> &nbsp;·&nbsp; Order by 12 PM ET for same-day shipping
   {%- elsif holiday_line != blank -%}
     {{ holiday_line }}
