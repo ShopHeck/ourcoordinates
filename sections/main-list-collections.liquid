@@ -3,6 +3,8 @@
     <h1>Collections</h1>
     <div class="product-grid" style="margin-top:28px">
       {%- for collection in collections -%}
+        {%- comment -%} Internal collections (e.g. cart-upsells) carry the seo.hidden metafield. {%- endcomment -%}
+        {%- if collection.metafields.seo.hidden == 1 -%}{%- continue -%}{%- endif -%}
         <a class="product-card" href="{{ collection.url }}">
           <div class="product-card__media">
             {%- if collection.featured_image -%}
