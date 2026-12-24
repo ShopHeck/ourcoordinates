@@ -59,6 +59,13 @@
           assign pct = 100
         endif
       -%}
+      {%- comment -%}
+        One real form holds the scrolling body and the pinned footer, so the
+        gift note rides along with the checkout POST — no async race. Only the
+        subtotal and Check out are pinned; anything else added to the footer
+        squeezes the items and suggestions out of view on short screens.
+      {%- endcomment -%}
+      <form action="{{ routes.cart_url }}" method="post" class="cart-drawer__form">
       <div class="cart-drawer__body">
       {%- if threshold > 0 -%}
         <div class="cart-progress cart-drawer__progress" aria-live="polite">
@@ -143,13 +150,6 @@
       {%- if section.settings.show_upsells -%}
         {%- render 'cart-upsells', heading: section.settings.upsell_heading, gift_wrap: gift_wrap, add_mode: 'drawer' -%}
       {%- endif -%}
-      </div>
-
-      {%- comment -%}
-        Footer: note + checkout share one real form so the gift note
-        rides along with the checkout POST — no async race.
-      {%- endcomment -%}
-      <form action="{{ routes.cart_url }}" method="post" class="cart-drawer__footer">
         {%- if section.settings.show_gift_note -%}
           <details class="cart-drawer__note" {% if cart.note != blank %}open{% endif %}>
             <summary>{% if cart.note != blank %}Edit gift note{% else %}Add a free gift note{% endif %} ✎</summary>
@@ -159,18 +159,6 @@
           </details>
         {%- endif -%}
 
-        <div class="cart-drawer__subtotal">
-          <span>Subtotal</span>
-          <span>
-            {%- if cart.original_total_price > cart.total_price -%}
-              <s>{{ cart.original_total_price | money }}</s>
-            {%- endif -%}
-            {{ cart.total_price | money }}
-          </span>
-        </div>
-        <p class="cart-drawer__meta">Engraved pieces ship in 7–10 business days; in-stock gifts in 1–2 · Free remake on engraving errors. Taxes &amp; shipping calculated at checkout.</p>
-
-        <button type="submit" name="checkout" class="btn btn--full cart-drawer__checkout">Check out</button>
         {%- comment -%}
           Accelerated checkout (Shop Pay / PayPal / Apple Pay / Google Pay).
           Shopify renders whichever wallets the store has enabled; nothing
@@ -184,9 +172,33 @@
         {%- endif -%}
         <a class="cart-drawer__viewcart" href="{{ routes.cart_url }}">View full cart</a>
 
-        <ul class="guarantees guarantees--drawer">
-          {%- if settings.guarantee_1 != blank -%}<li>{{ settings.guarantee_1 }}</li>{%- endif -%}
-        </ul>
+        {%- liquid
+          assign has_engraved = false
+          for item in cart.items
+            assign item_tags = item.product.tags | join: ',' | downcase
+            unless item_tags contains 'no-personalization' or item.product.gift_card?
+              assign has_engraved = true
+            endunless
+          endfor
+        -%}
+        {%- if has_engraved -%}
+          <p class="cart-drawer__meta">Engraved pieces ship in 7–10 business days.{% if settings.guarantee_1 != blank %} {{ settings.guarantee_1 }}.{% endif %}</p>
+        {%- endif -%}
+      </div>
+
+      <div class="cart-drawer__footer">
+        <div class="cart-drawer__subtotal">
+          <span>Subtotal</span>
+          <span>
+            {%- if cart.original_total_price > cart.total_price -%}
+              <s>{{ cart.original_total_price | money }}</s>
+            {%- endif -%}
+            {{ cart.total_price | money }}
+          </span>
+        </div>
+        <p class="cart-drawer__tax">Taxes and shipping calculated at checkout.</p>
+        <button type="submit" name="checkout" class="btn btn--full cart-drawer__checkout">Check out</button>
+      </div>
       </form>
 
     {%- endif -%}

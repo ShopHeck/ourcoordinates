@@ -38,8 +38,8 @@
   flex: 0 0 auto;
   align-items: center;
   justify-content: space-between;
-  min-height: 76px;
-  padding: 18px 22px;
+  min-height: 60px;
+  padding: 8px 22px;
   background-color: var(--c-graphite);
   background-image:
     linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
@@ -88,24 +88,28 @@
   color: var(--c-gold);
 }
 
+.cart-drawer__form {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
 .cart-drawer__body {
   flex: 1 1 auto;
   min-height: 0;
-  padding: 18px 22px 26px;
+  padding: 14px 22px 22px;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
 }
 
 .cart-drawer__progress {
-  margin: 0 0 16px;
-  padding: 12px 14px;
-  border: 1px solid var(--c-line);
-  background: rgba(182, 151, 106, .07);
+  margin: 0 0 12px;
 }
 
 .cart-drawer__progress .cart-progress__label {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   color: var(--c-ink-soft);
   font-size: .78rem;
 }
@@ -123,7 +127,7 @@
   grid-template-columns: 72px minmax(0, 1fr) auto;
   gap: 13px;
   align-items: start;
-  padding: 16px 0;
+  padding: 12px 0;
   border-bottom: 1px solid var(--c-line);
 }
 
@@ -213,6 +217,14 @@
   border-top: 1px solid var(--c-line);
 }
 
+/* The line item above already draws a divider. */
+.cart-drawer .cart-drawer__lines + .gift-wrap-upsell--drawer,
+.cart-drawer .cart-drawer__lines + .cart-upsell {
+  margin-top: 0;
+  padding-top: 12px;
+  border-top: 0;
+}
+
 .gift-wrap-upsell--drawer {
   display: grid;
   grid-template-columns: 48px minmax(0, 1fr);
@@ -296,14 +308,16 @@
 
 .cart-drawer__footer {
   flex-shrink: 0;
-  padding: 14px 22px calc(14px + env(safe-area-inset-bottom));
+  padding: 10px 22px calc(14px + env(safe-area-inset-bottom));
   border-top: 1px solid var(--c-line);
   background: var(--c-paper);
   box-shadow: 0 -14px 34px rgba(11, 11, 13, .08);
 }
 
 .cart-drawer__note {
-  margin-bottom: 10px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--c-line);
 }
 
 .cart-drawer__note summary {
@@ -333,8 +347,9 @@
   font-weight: 600;
 }
 
+.cart-drawer__tax,
 .cart-drawer__meta {
-  margin: 4px 0 11px;
+  margin: 0 0 8px;
   color: var(--c-ink-soft);
   font-size: .68rem;
   line-height: 1.4;
@@ -353,6 +368,11 @@
   color: var(--c-paper);
 }
 
+.cart-drawer__meta {
+  margin: 6px 0 0;
+  text-align: center;
+}
+
 .cart-drawer__viewcart {
   display: block;
   min-height: 34px;
@@ -360,15 +380,6 @@
   text-align: center;
   color: var(--c-ink-soft);
   font-size: .74rem;
-}
-
-.guarantees--drawer {
-  margin: 2px 0 0;
-  padding: 0;
-  color: var(--c-ink-soft);
-  font-size: .66rem;
-  list-style: none;
-  text-align: center;
 }
 
 .cart-drawer__empty {

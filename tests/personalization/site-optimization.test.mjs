@@ -25,6 +25,19 @@ test('cart drawer keeps checkout visible in a styled, accessible panel', () => {
   assert.doesNotMatch(header, /aria-label="Cart"/);
 });
 
+test('cart drawer pins only the subtotal and checkout button', () => {
+  const section = read('sections/cart-drawer.liquid');
+  const footer = section.slice(section.indexOf('class="cart-drawer__footer"'), section.indexOf('</form>'));
+  const body = section.slice(section.indexOf('class="cart-drawer__body"'), section.indexOf('class="cart-drawer__footer"'));
+  assert.match(footer, /cart-drawer__subtotal[\s\S]*name="checkout"/);
+  for (const part of [/data-drawer-note/, /content_for_additional_checkout_buttons/, /cart-drawer__viewcart/, /cart-upsells/]) {
+    assert.doesNotMatch(footer, part);
+    assert.match(body, part);
+  }
+  assert.ok(body.indexOf('cart-upsells') < body.indexOf('data-drawer-note'), 'suggestions sit directly under the items');
+  assert.ok(section.indexOf('class="cart-drawer__form"') < section.indexOf('data-drawer-note'), 'the note must post with checkout');
+});
+
 test('AJAX product forms emit one Shopify add-to-cart event per click', () => {
   const js = read('assets/global.js');
   const section = read('sections/main-product.liquid');
