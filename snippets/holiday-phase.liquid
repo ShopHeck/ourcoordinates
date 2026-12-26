@@ -8,6 +8,8 @@
 
     phase "engraved"  now <= holiday_engraved_cutoff   → personalized order-by
     phase "fast"      now <= holiday_fast_cutoff        → in-stock, ships fast
+    phase "lastcall"  now <= last_call_cutoff (12 PM ET) → the one product line
+                      that still makes it, linked to occasion_url
     phase "giftcard"  now <  occasion_date              → digital gift card
     (after the occasion, or with settings blank, nothing renders)
 
@@ -30,11 +32,18 @@
     else
       assign hp_fast = 0
     endif
+    if settings.last_call_cutoff != blank and settings.last_call_text != blank and settings.occasion_url != blank
+      assign hp_last = settings.last_call_cutoff | date: '%s' | plus: 43200
+    else
+      assign hp_last = 0
+    endif
     if hp_now < hp_occasion
       if hp_now <= hp_engraved
         assign hp_phase = 'engraved'
       elsif hp_now <= hp_fast
         assign hp_phase = 'fast'
+      elsif hp_now <= hp_last
+        assign hp_phase = 'lastcall'
       elsif settings.gift_card_url != blank
         assign hp_phase = 'giftcard'
       endif
@@ -47,7 +56,7 @@
     {%- if context == 'pdp' and fast_product -%}
       <span>In stock for {{ hp_label }} — order by <strong>{{ settings.holiday_fast_cutoff | date: '%A, %b %-d' }}</strong> and it ships in 1–2 business days.</span>
     {%- elsif context == 'bar' -%}
-      <a href="/pages/christmas" style="color:inherit;text-decoration:underline">{{ hp_label }} gifts</a> · Order engraved pieces by {{ settings.holiday_engraved_cutoff | date: '%b %-d' }} · <a href="{{ hp_fast_url }}" style="color:inherit;text-decoration:underline">In-stock gifts</a> ship through {{ settings.holiday_fast_cutoff | date: '%b %-d' }}
+      {% if settings.occasion_url != blank %}<a href="{{ settings.occasion_url }}" style="color:inherit;text-decoration:underline">{{ hp_label }} gifts</a>{% else %}{{ hp_label }} gifts{% endif %} · Order engraved pieces by {{ settings.holiday_engraved_cutoff | date: '%b %-d' }} · <a href="{{ hp_fast_url }}" style="color:inherit;text-decoration:underline">In-stock gifts</a> ship through {{ settings.holiday_fast_cutoff | date: '%b %-d' }}
     {%- endif -%}
   {%- when 'fast' -%}
     {%- if context == 'pdp' and fast_product -%}
@@ -56,6 +65,12 @@
       <span>Engraved pieces won’t arrive by {{ hp_label }} now. <a href="{{ hp_fast_url }}">Shop in-stock gifts that still will →</a>{% if settings.gift_card_url != blank %} or <a href="{{ settings.gift_card_url }}">send a gift card</a>.{% endif %}</span>
     {%- else -%}
       Still time for {{ hp_label }}: <a href="{{ hp_fast_url }}" style="color:inherit;text-decoration:underline">in-stock gifts ship in 1–2 business days</a> · order by {{ settings.holiday_fast_cutoff | date: '%b %-d' }}
+    {%- endif -%}
+  {%- when 'lastcall' -%}
+    {%- if context == 'pdp' -%}
+      <span>This one won’t arrive by {{ hp_label }} now. Our <a href="{{ settings.occasion_url }}">{{ settings.last_call_text | escape }}</a> still can — order by 12 PM ET on {{ settings.last_call_cutoff | date: '%b %-d' }}.</span>
+    {%- else -%}
+      Still time for {{ hp_label }}: <a href="{{ settings.occasion_url }}" style="color:inherit;text-decoration:underline">{{ settings.last_call_text | escape }}</a> · order by 12 PM ET on {{ settings.last_call_cutoff | date: '%b %-d' }}
     {%- endif -%}
   {%- when 'giftcard' -%}
     {%- if context == 'pdp' -%}

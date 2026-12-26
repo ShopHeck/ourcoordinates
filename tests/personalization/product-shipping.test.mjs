@@ -44,3 +44,11 @@ test('holiday phase switches from engraved cutoff to in-stock to gift card', () 
   assert.match(announcementBar, /render 'holiday-phase', context: 'bar'/);
   assert.match(productSection, /render 'holiday-phase', context: 'pdp', fast_product: fast_ship/);
 });
+
+test('occasion messaging links and dates come from settings and agree across the site', () => {
+  const snippet = read('snippets/holiday-phase.liquid');
+  assert.doesNotMatch(snippet, /\/pages\/christmas/, 'the occasion link must follow the settings');
+  assert.match(snippet, /assign hp_phase = 'fast'[\s\S]*assign hp_phase = 'lastcall'[\s\S]*assign hp_phase = 'giftcard'/);
+  assert.match(productSection, /assign order_by_ts = settings\.holiday_engraved_cutoff/, 'product pages must quote the same engraved cutoff as the bar');
+  assert.match(productSection, /is_gift_card == false and same_day_shipping != true/);
+});
