@@ -1,0 +1,85 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "details": {
+          "type": "accordion",
+          "settings": {
+            "title": "Product details",
+            "content": "<p>Choose your finish and enter your engraving above. Size, materials and character limits are listed in the description.</p>"
+          }
+        },
+        "how": {
+          "type": "accordion",
+          "settings": {
+            "title": "How engraving works",
+            "content": "<p>1. Pick your finish. 2. Fill in the engraving boxes above, including any optional side or back text. 3. Check your spelling. We engrave exactly what you enter.</p>"
+          }
+        },
+        "ownprint_fields": {
+          "type": "shopify://apps/ownprint-print-on-demand/blocks/personalization/019f127b-26d5-72c8-9932-2dd463caf3a6",
+          "settings": {
+            "margin_top": 12,
+            "margin_bottom": 12
+          }
+        },
+        "judge_me_reviews_widget": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "real_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "other_products_reviews"
+          }
+        }
+      },
+      "block_order": [
+        "ownprint_fields",
+        "details",
+        "how",
+        "judge_me_reviews_widget"
+      ],
+      "settings": {
+        "preview_type": "horizontal-bar",
+        "review_style": "app",
+        "show_engraving": false,
+        "engraving_required": false,
+        "engraving_placeholder": "27.7676° N, 82.6403° W",
+        "engraving_max": 30,
+        "atc_label": "Add to cart — free engraving",
+        "show_dynamic_checkout": false,
+        "show_recently_viewed": false,
+        "set_pieces": "auto",
+        "set_necklace_style": "bar",
+        "set_upsell_product": "",
+        "set_upsell_heading": "Make it a set"
+      }
+    },
+    "cross": {
+      "type": "featured-collection",
+      "settings": {
+        "compact": false,
+        "eyebrow": "Complete the set",
+        "heading": "Pairs well with",
+        "subheading": "",
+        "collection": "necklaces",
+        "limit": 4,
+        "hide_sold_out": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "cross"
+  ]
+}

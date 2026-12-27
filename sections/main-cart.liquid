@@ -14,7 +14,7 @@
         <ul class="cart-empty__reassurance" aria-label="Shopping benefits">
           <li>Free engraving</li>
           <li>Engraved in the USA</li>
-          <li>Free shipping</li>
+          <li>Free US shipping over $50</li>
         </ul>
       </div>
     {%- else -%}
@@ -36,7 +36,7 @@
             {%- if remaining > 0 -%}
               You're <strong>{{ remaining | money }}</strong> away from free US shipping.
             {%- else -%}
-              <strong>You've unlocked free shipping.</strong>
+              <strong>You've unlocked free US shipping.</strong>
             {%- endif -%}
           </p>
           <div class="cart-progress__track"><div class="cart-progress__fill" style="width:{{ pct }}%"></div></div>

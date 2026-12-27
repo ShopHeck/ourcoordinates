@@ -12,6 +12,11 @@
     assign prod_seconds = 0
   endif
   assign is_gift_card = product.gift_card?
+  assign mto_suffixes = 'pet-paw,ownprint,initial-letter' | split: ','
+  assign is_made_to_order = section.settings.show_engraving
+  if is_bubble_necklace or mto_suffixes contains product.template_suffix
+    assign is_made_to_order = true
+  endif
   assign fast_ship = false
   if product.tags contains 'ships-fast' or same_day_shipping
     assign fast_ship = true
@@ -68,7 +73,7 @@
 
     {%- comment -%} ---------- PRODUCT SUMMARY ---------- {%- endcomment -%}
     <div class="pdp__summary">
-      <p class="pdp__vendor">{{ product.vendor }}</p>
+      <p class="pdp__vendor">{{ shop.name }}</p>
       <h1 class="pdp__title">{{ product.title }}</h1>
       {%- if is_bubble_necklace -%}
         {% render 'pdp-bubble-summary' %}
@@ -104,7 +109,7 @@
         {%- elsif is_bubble_necklace -%}
           &nbsp;Ships in 7–10 business days · Free remake on engraving errors
         {%- else -%}
-          &nbsp;Ships in 7–10 business days · Free remake on engraving errors
+          {%- if is_made_to_order -%}&nbsp;Ships in 7–10 business days · Free remake on engraving errors{%- else -%}&nbsp;Ships in 7–10 business days · 30-day returns on unworn items{%- endif -%}
         {%- endif -%}
       </p>
       {%- endif -%}
@@ -218,6 +223,7 @@
           {% render 'pdp-bubble-name', product: product, section: section %}
         {%- endif -%}
 
+        {% render 'pdp-extra-fields', product: product %}
         {%- if section.settings.show_engraving and is_bubble_necklace == false -%}
 
           <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -331,7 +337,7 @@
           </label>
         {%- endif -%}
 {%- for block in section.blocks -%}
-  {%- if block.type == '@app' -%}
+  {%- assign is_review_block = false -%}{%- if block.id contains 'judge_me' -%}{%- assign is_review_block = true -%}{%- endif -%}{%- if block.type == '@app' and is_review_block == false -%}
     <div class="oc-app-block" {{ block.shopify_attributes }}>
       {% render block %}
     </div>
@@ -387,7 +393,7 @@
           {%- elsif section.settings.show_engraving or is_bubble_necklace -%}
             {%- if settings.guarantee_1 != blank -%}<li>{{ settings.guarantee_1 }}</li>{%- endif -%}
           {%- else -%}
-            <li>30-day returns on unworn items</li>
+            {%- if is_made_to_order -%}<li>{{ settings.guarantee_1 }}</li>{%- else -%}<li>30-day returns on unworn items</li>{%- endif -%}
           {%- endif -%}
           {%- if section.settings.show_engraving and is_bubble_necklace == false -%}
             {%- if has_live_preview and settings.guarantee_2 != blank -%}<li>{{ settings.guarantee_2 }}</li>{%- endif -%}
@@ -491,7 +497,7 @@
             {%- endif -%}
             {%- if same_day_shipping -%}
               <p>In stock and ships the same business day when ordered by 12 PM ET. Unworn items can be returned within 30 days of delivery. If your order arrives damaged or defective, contact us within 30 days and we&#39;ll replace or refund it. Please double-check your shipping address at checkout.</p>
-            {%- elsif section.settings.show_engraving -%}
+            {%- elsif is_made_to_order -%}
               <p>Personalized pieces are made to order and ship in 7–10 business days, plus carrier transit time. Because each one is custom, personalized orders are final sale and can&#39;t be refunded. If we make an engraving error or there&#39;s a quality issue, contact us within 30 days of delivery and we&#39;ll remake your piece free. Please double-check your shipping address at checkout. If a package is lost or undeliverable because of an incorrect address, the customer is responsible, and we can&#39;t offer a refund or remake.</p>
             {%- else -%}
               <p>Non-personalized items can be returned unworn within 30 days of delivery. If your order arrives damaged or defective, contact us within 30 days and we&#39;ll replace or refund it. Please double-check your shipping address at checkout.</p>
@@ -523,30 +529,25 @@
   </section>
   {%- endif -%}
 
-  {%- if section.settings.review_style == 'app' -%}
+  {%- assign review_count = product.metafields.reviews.rating_count | default: 0 | plus: 0 -%}
+  {%- if section.settings.review_style == 'app' and review_count > 0 -%}
     {%- comment -%} ---------- CUSTOMER REVIEWS ---------- {%- endcomment -%}
     <section class="page-width pdp-reviews" id="reviews" aria-labelledby="product-reviews-title">
       <div class="pdp-reviews__header">
         <div>
-          <p class="coord-eyebrow">{% if is_bubble_necklace %}Their moments{% else %}From their coordinates{% endif %}</p>
+          <p class="coord-eyebrow">{% if is_bubble_necklace %}Their moments{% elsif is_made_to_order %}From their coordinates{% else %}From our customers{% endif %}</p>
           <h2 id="product-reviews-title">{{ product.title }} reviews</h2>
         </div>
         {%- if is_bubble_necklace -%}
           <p>Customer feedback on the necklace’s fit, finish, and gifting experience.</p>
         {%- else -%}
-          <p>Real feedback on the engraving, fit, finish, and moments customers chose to keep close.</p>
+          <p>{% if is_made_to_order %}Real feedback on the engraving, fit, finish, and moments customers chose to keep close.{% else %}Real feedback on fit, finish, and gifting.{% endif %}</p>
         {%- endif -%}
       </div>
-      {%- if product.metafields.judgeme.widget != blank -%}
-        <div id="judgeme_product_reviews"
-             class="jdgm-widget jdgm-review-widget"
-             data-id="{{ product.id }}"
-             data-product-title="{{ product.title | escape }}"
-             data-auto-install="false"
-             aria-labelledby="product-reviews-title">
-          {{ product.metafields.judgeme.widget }}
-        </div>
-      {%- endif -%}
+      {%- comment -%} The Judge.me app block is the widget that loads reviews. The old metafield widget rendered empty. {%- endcomment -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == '@app' and block.id contains 'judge_me' -%}{% render block %}{%- endif -%}
+      {%- endfor -%}
     </section>
   {%- endif -%}
 
@@ -611,7 +612,7 @@
   {%- endcomment -%}
   {%- if is_bubble_necklace -%}
     <a class="sticky-atc__jump" href="#BuyBox">Add your name ↓</a>
-  {%- elsif section.settings.show_engraving -%}
+  {%- elsif is_made_to_order -%}
     <a class="sticky-atc__jump" href="#BuyBox">Personalize ↓</a>
   {%- endif -%}
   <button type="button" class="btn" data-sticky-submit data-atc
@@ -680,7 +681,7 @@
     { "type": "checkbox", "id": "show_engraving", "label": "Show engraving field + live preview", "default": true },
     { "type": "checkbox", "id": "engraving_required", "label": "Require engraving before add to cart", "default": true },
     { "type": "text", "id": "engraving_placeholder", "label": "Engraving placeholder", "default": "27.7676° N, 82.6403° W" },
-    { "type": "range", "id": "engraving_max", "label": "Max engraving characters", "min": 5, "max": 60, "step": 1, "default": 30 },
+    { "type": "range", "id": "engraving_max", "label": "Max engraving characters", "min": 5, "max": 100, "step": 1, "default": 30 },
     { "type": "text", "id": "atc_label", "label": "Add to cart label", "default": "Add to cart — free engraving" },
     { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show express checkout buttons", "default": false, "info": "Shop Pay, PayPal, Apple Pay and Google Pay under Add to cart. Leave off on personalized PDPs to keep mobile load times fast — wallets remain available in the Cart Drawer and Checkout." },
     { "type": "checkbox", "id": "show_recently_viewed", "label": "Show 'Recently viewed' strip", "default": true },

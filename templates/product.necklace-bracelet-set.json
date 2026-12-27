@@ -25,11 +25,21 @@
             "title": "How engraving works",
             "content": "<p>1. Enter one verified coordinate pair or customize the two pieces separately. 2. Review the necklace sides and bracelet line in the set preview. 3. Check both submitted engravings in the cart before checkout.</p>"
           }
+        },
+        "judge_me_reviews_widget": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "real_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "other_products_reviews"
+          }
         }
       },
       "block_order": [
         "details",
-        "how"
+        "how",
+        "judge_me_reviews_widget"
       ],
       "settings": {
         "preview_type": "coordinates-set",

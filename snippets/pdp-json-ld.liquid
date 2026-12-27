@@ -30,7 +30,7 @@
     assign ld_is_free_shipping = true
   endif
   assign ld_returnable = false
-  if product.handle == 'magnetic-couples-bracelet-set' or product.template_suffix == 'non-custom' or is_personalized == false
+  if product.handle == 'magnetic-couples-bracelet-set' or product.template_suffix == 'non-custom' or product.template_suffix == 'mens-ring'
     assign ld_returnable = true
   endif
 -%}
@@ -44,7 +44,7 @@
   "url": "{{ shop.url }}{{ product.url }}",
   "brand": {
     "@type": "Brand",
-    "name": {{ product.vendor | json }}
+    "name": {{ shop.name | json }}
   },
   {%- if product.featured_image -%}
   "image": [

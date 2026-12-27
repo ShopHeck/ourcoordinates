@@ -1,0 +1,13 @@
+{% doc %}
+  Small buy-box additions for products whose options need a text box or a note.
+  @param {product} product - The product on the page.
+{% enddoc %}
+{%- if product.template_suffix == 'initial-letter' -%}
+  <div class="engrave-field">
+    <label class="option-group buy-step" style="margin-bottom:8px" for="custom-letters">Your custom letters</label>
+    <input type="text" id="custom-letters" name="properties[Custom Letters]" maxlength="6" autocomplete="off">
+    <p class="engrave-help">Only needed if you chose Custom Letters 6 Max. Up to 6 characters.</p>
+  </div>
+{%- elsif product.template_suffix == 'shineon-fast' -%}
+  <p class="engrave-help"><strong>Want it engraved? Choose Yes above, then type your text here.</strong></p>
+{%- endif -%}

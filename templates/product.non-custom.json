@@ -18,10 +18,20 @@
             "title": "Product details",
             "content": "<p>This item is sold without engraving. Review the product description, images, available color, and sizing controls for the exact configuration before ordering.</p>"
           }
+        },
+        "judge_me_reviews_widget": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "real_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "other_products_reviews"
+          }
         }
       },
       "block_order": [
-        "details"
+        "details",
+        "judge_me_reviews_widget"
       ],
       "settings": {
         "preview_type": "horizontal-bar",
@@ -39,32 +49,14 @@
         "set_upsell_heading": "Make it a set"
       }
     },
-    "apps_mTE6aG": {
-      "type": "apps",
-      "blocks": {
-        "judge_me_reviews_review_widget_fLQjhg": {
-          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {
-            "review_data": "real_data",
-            "max_width": 1200,
-            "show_shop_reviews": false,
-            "empty_state": "other_products_reviews"
-          }
-        }
-      },
-      "block_order": [
-        "judge_me_reviews_review_widget_fLQjhg"
-      ],
-      "settings": {}
-    },
     "cross": {
       "type": "featured-collection",
       "settings": {
         "compact": false,
-        "eyebrow": "Complete the set",
+        "eyebrow": "In stock now",
         "heading": "You may also like",
         "subheading": "",
-        "collection": "necklaces",
+        "collection": "ships-fast",
         "limit": 4,
         "hide_sold_out": true
       }
@@ -72,7 +64,6 @@
   },
   "order": [
     "main",
-    "apps_mTE6aG",
     "cross"
   ]
 }

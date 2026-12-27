@@ -179,7 +179,7 @@
           "settings": {
             "photo": "shopify://shop_images/customer-couple.jpg",
             "name": "THE PROPOSAL",
-            "quote": "I engraved the exact spot he proposed. Every time I look down I feel it again.",
+            "quote": "",
             "story": "Engrave the coordinates of where you said yes, then add the date or a short message that only the two of you understand.",
             "coord_label": "A proposal place",
             "coord_value": "27.7676° N, 82.6403° W",
@@ -192,7 +192,7 @@
           "settings": {
             "photo": "shopify://shop_images/customer-mother.jpg",
             "name": "A NEW BEGINNING",
-            "quote": "We marked the hospital where she was born. It’s the first gift that actually means something.",
+            "quote": "",
             "story": "Mark a birthplace, first home, or city that began a new chapter with coordinates chosen by the person giving the gift.",
             "coord_label": "A meaningful beginning",
             "coord_value": "32.7767° N, 96.7970° W",
@@ -205,7 +205,7 @@
           "settings": {
             "photo": "shopify://shop_images/customer-friends.jpg",
             "name": "WHERE YOU MET",
-            "quote": "Matching bracelets with the café where we first met. We still click them when we’re together.",
+            "quote": "",
             "story": "Turn the café, campus, station, or neighborhood where your paths crossed into a matching everyday reminder.",
             "coord_label": "A shared starting point",
             "coord_value": "40.7411° N, 73.9897° W",
@@ -235,7 +235,7 @@
         "judge_me_reviews_testimonials_carousel_YYeFPW": {
           "type": "shopify://apps/judge-me-reviews/blocks/testimonials_carousel/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
           "settings": {
-            "show_sample_reviews": true,
+            "show_sample_reviews": false,
             "reviews_selection": "all",
             "products": [],
             "filter_pinned": false,

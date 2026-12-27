@@ -25,11 +25,21 @@
             "title": "How your star map is made",
             "content": "<p>1. Enter the date, local time, and exact map location. 2. We calculate the real star positions for that moment and show the resulting chart in the preview. 3. Check the map, caption, and date before ordering; we engrave the submitted design.</p>"
           }
+        },
+        "judge_me_reviews_widget": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "real_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "other_products_reviews"
+          }
         }
       },
       "block_order": [
         "details",
-        "how"
+        "how",
+        "judge_me_reviews_widget"
       ],
       "settings": {
         "preview_type": "star-map",
@@ -47,24 +57,6 @@
         "set_upsell_heading": "Make it a set"
       }
     },
-    "apps_8MW7hP": {
-      "type": "apps",
-      "blocks": {
-        "judge_me_reviews_review_widget_w9trTD": {
-          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {
-            "review_data": "real_data",
-            "max_width": 1200,
-            "show_shop_reviews": false,
-            "empty_state": "other_products_reviews"
-          }
-        }
-      },
-      "block_order": [
-        "judge_me_reviews_review_widget_w9trTD"
-      ],
-      "settings": {}
-    },
     "cross": {
       "type": "featured-collection",
       "settings": {
@@ -80,7 +72,6 @@
   },
   "order": [
     "main",
-    "apps_8MW7hP",
     "cross"
   ]
 }

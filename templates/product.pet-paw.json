@@ -23,21 +23,31 @@
           "type": "accordion",
           "settings": {
             "title": "Product details",
-            "content": "<p>A horizontal-bar layout with one front-facing engraving line. Select the available finish and enter up to 30 characters, including spaces and symbols.</p>"
+            "content": "<p>A 20 mm round pendant engraved with your pet’s own paw print and name, on a 45 cm chain with a 5 cm extender.</p>"
           }
         },
         "how": {
           "type": "accordion",
           "settings": {
             "title": "How engraving works",
-            "content": "<p>1. Enter a verified coordinate pair or short message. 2. Check every character in the live preview. 3. We engrave the exact line submitted with your order.</p>"
+            "content": "<p>1. Upload a clear photo of your pet’s paw or paw print. 2. Enter their name, and turn on back engraving if you want a message on the reverse. 3. Check the spelling. We engrave exactly what you enter.</p>"
+          }
+        },
+        "judge_me_reviews_widget": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "real_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "other_products_reviews"
           }
         }
       },
       "block_order": [
         "ownprint_print_on_demand_personalization_qW7mNC",
         "details",
-        "how"
+        "how",
+        "judge_me_reviews_widget"
       ],
       "settings": {
         "preview_type": "horizontal-bar",
@@ -55,24 +65,6 @@
         "set_upsell_heading": "Make it a set"
       }
     },
-    "apps_9aYdF8": {
-      "type": "apps",
-      "blocks": {
-        "judge_me_reviews_review_widget_JgpRcF": {
-          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {
-            "review_data": "real_data",
-            "max_width": 1200,
-            "show_shop_reviews": false,
-            "empty_state": "other_products_reviews"
-          }
-        }
-      },
-      "block_order": [
-        "judge_me_reviews_review_widget_JgpRcF"
-      ],
-      "settings": {}
-    },
     "cross": {
       "type": "featured-collection",
       "settings": {
@@ -88,7 +80,6 @@
   },
   "order": [
     "main",
-    "apps_9aYdF8",
     "cross"
   ]
 }

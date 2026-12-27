@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -16,16 +25,30 @@
             "title": "How engraving works",
             "content": "<p>1. Enter a verified coordinate pair or short message. 2. Check every character in the live preview. 3. We engrave the exact line submitted with your order.</p>"
           }
+        },
+        "judge_me_reviews_widget": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "real_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "other_products_reviews"
+          }
         }
       },
-      "block_order": ["details", "how"],
+      "block_order": [
+        "details",
+        "how",
+        "judge_me_reviews_widget"
+      ],
       "settings": {
         "preview_type": "vertical-bar",
         "show_engraving": true,
         "engraving_required": true,
         "engraving_placeholder": "Alexandra",
         "engraving_max": 20,
-        "atc_label": "Add to cart — free engraving"
+        "atc_label": "Add to cart — free engraving",
+        "review_style": "app"
       }
     },
     "cross": {
@@ -39,5 +62,8 @@
       }
     }
   },
-  "order": ["main", "cross"]
+  "order": [
+    "main",
+    "cross"
+  ]
 }

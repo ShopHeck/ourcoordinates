@@ -16,20 +16,38 @@
           "type": "accordion",
           "settings": {
             "title": "Product details",
-            "content": "<p>A horizontal-bar layout with one front-facing engraving line. Select the available finish and enter up to 30 characters, including spaces and symbols.</p>"
+            "content": "<p>Materials, size and finish are listed in the description above. Enter your text or coordinates in the engraving box, up to 30 characters including spaces and symbols.</p>"
           }
         },
         "how": {
           "type": "accordion",
           "settings": {
             "title": "How engraving works",
-            "content": "<p>1. Enter a verified coordinate pair or short message. 2. Check every character in the live preview. 3. We engrave the exact line submitted with your order.</p>"
+            "content": "<p>1. Enter your coordinates, name, date or short message. 2. Check every character before you add it to your cart. 3. We make your piece from the exact text you submit.</p>"
+          }
+        },
+        "ownprint_fields": {
+          "type": "shopify://apps/ownprint-print-on-demand/blocks/personalization/019f127b-26d5-72c8-9932-2dd463caf3a6",
+          "settings": {
+            "margin_top": 12,
+            "margin_bottom": 12
+          }
+        },
+        "judge_me_reviews_widget": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "real_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "other_products_reviews"
           }
         }
       },
       "block_order": [
+        "ownprint_fields",
         "details",
-        "how"
+        "how",
+        "judge_me_reviews_widget"
       ],
       "settings": {
         "preview_type": "horizontal-bar",
@@ -47,24 +65,6 @@
         "set_upsell_heading": "Make it a set"
       }
     },
-    "17948687157bfa068d": {
-      "type": "apps",
-      "blocks": {
-        "judge_me_reviews_review_widget_EQGWEP": {
-          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {
-            "review_data": "real_data",
-            "max_width": 1200,
-            "show_shop_reviews": false,
-            "empty_state": "other_products_reviews"
-          }
-        }
-      },
-      "block_order": [
-        "judge_me_reviews_review_widget_EQGWEP"
-      ],
-      "settings": {}
-    },
     "cross": {
       "type": "featured-collection",
       "settings": {
@@ -76,28 +76,10 @@
         "limit": 4,
         "hide_sold_out": true
       }
-    },
-    "1787152543b7442b7b": {
-      "type": "apps",
-      "blocks": {
-        "ownprint_print_on_demand_personalization_Drfi8Q": {
-          "type": "shopify://apps/ownprint-print-on-demand/blocks/personalization/019f127b-26d5-72c8-9932-2dd463caf3a6",
-          "settings": {
-            "margin_top": 0,
-            "margin_bottom": 0
-          }
-        }
-      },
-      "block_order": [
-        "ownprint_print_on_demand_personalization_Drfi8Q"
-      ],
-      "settings": {}
     }
   },
   "order": [
     "main",
-    "17948687157bfa068d",
-    "cross",
-    "1787152543b7442b7b"
+    "cross"
   ]
 }

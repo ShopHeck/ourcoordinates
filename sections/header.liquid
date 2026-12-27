@@ -65,7 +65,7 @@
                         <li><a href="{{ routes.collections_url }}/best-sellers">Best sellers <span aria-hidden="true">→</span></a></li>
                         <li><a href="{{ routes.collections_url }}/womens">Women’s jewelry <span aria-hidden="true">→</span></a></li>
                         <li><a href="{{ routes.collections_url }}/mens">Men’s jewelry <span aria-hidden="true">→</span></a></li>
-                        <li><a href="{{ routes.collections_url }}/in-stock">In-stock gifts <span aria-hidden="true">→</span></a></li>
+                        <li><a href="{{ routes.collections_url }}/ships-fast">In-stock gifts <span aria-hidden="true">→</span></a></li>
                       </ul>
                     </section>
                   {%- endif -%}
@@ -114,6 +114,15 @@
 </header>
 
 <style>
+  @media (min-width: 861px) {
+    .site-nav__mobile-cta { display: none; }
+    .site-nav > a, .site-nav__mega-trigger { white-space: nowrap; }
+  }
+  @media (min-width: 861px) and (max-width: 1240px) {
+    .site-header__inner { grid-template-columns: auto 1fr auto; }
+    .site-nav { gap: 16px; }
+    .site-nav > a, .site-nav__mega-trigger { font-size: 0.78rem; letter-spacing: 0.03em; }
+  }
   @media (max-width: 860px) {
     .site-header__actions .site-header__cta { display: none; }
   }
