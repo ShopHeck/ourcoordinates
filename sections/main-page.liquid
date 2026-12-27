@@ -16,6 +16,9 @@
         for fix in page.metafields.custom.storefront_link_fixes.value
           assign page_body = page_body | replace: fix.original, fix.replacement
         endfor
+        for pair in page.metafields.custom.storefront_text_fixes.value
+          assign page_body = page_body | replace: pair[0], pair[1]
+        endfor
       -%}
       {%- capture gift_cards -%}
         {%- for gift_product in page.metafields.custom.holiday_gifts.value -%}
