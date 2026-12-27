@@ -136,12 +136,13 @@
 
       {%- capture holiday_pdp -%}{%- render 'holiday-phase', context: 'pdp', fast_product: fast_ship -%}{%- endcapture -%}
       {%- assign holiday_pdp = holiday_pdp | strip -%}
-      {%- if holiday_pdp != blank and is_bubble_necklace == false and is_gift_card == false -%}
+      {%- unless product.tags contains 'no-holiday-note' -%}{%- if holiday_pdp != blank and is_bubble_necklace == false and is_gift_card == false -%}
         <p class="pdp__occasion">
           <span class="pdp__occasion-dot" aria-hidden="true">◆</span>
           {{ holiday_pdp }}
         </p>
       {%- endif -%}
+      {%- endunless -%}
     </div>
 
     {%- comment -%} ---------- GALLERY ---------- {%- endcomment -%}
