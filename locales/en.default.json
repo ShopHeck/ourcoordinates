@@ -20,7 +20,7 @@
   "collections": {
     "best_sellers": {
       "copy_html": "<h2>Find a piece for a place that matters<\/h2><p>Our best sellers are the pieces customers come back for: coordinates necklaces and bracelets engraved with a place that matters, matching sets for couples, and in-stock gifts that ship fast. Every engraved piece is personalized free and previewed live before you order.<\/p><h3>What is a coordinates necklace?<\/h3><p>A coordinates necklace is a pendant engraved with the latitude and longitude of a meaningful place — where you met, got engaged, grew up or brought a baby home. Search an address on the product page and we convert it to exact coordinates for you.<\/p><h3>What should I engrave?<\/h3><p>Most customers engrave one coordinate pair on the front and add a date, names or a short phrase on the back. The live preview shows exactly how it will fit before you add it to your cart. See our <a href=\"\/blogs\/travel-tips\/what-to-engrave-on-a-necklace-50-meaningful-ideas\">50 engraving ideas<\/a>.<\/p>",
-      "shipping_html": "<h3>How long does shipping take?<\/h3><p>Engraved pieces ship within 7–10 business days; in-stock gifts like our magnetic couples bracelets and wolf rings ship in 1–2 business days. Standard US shipping is free on orders over US$50 and tracking is included. See our <a href=\"\/pages\/shipping\">shipping details<\/a>.<\/p><h3>What if the engraving is wrong?<\/h3><p>If we make an engraving error or there's a quality issue, we remake your piece free. Eligible non-personalized items can be returned under our <a href=\"\/policies\/refund-policy\">return policy<\/a>.<\/p><p>Not sure where to start? Use the <a href=\"\/pages\/gift-finder\">gift finder<\/a> to narrow pieces by recipient, story and budget.<\/p>"
+      "shipping_html": "<h3>How long does shipping take?<\/h3><p>Engraved pieces ship within 7–10 business days; in-stock gifts like our magnetic couples bracelets and wolf rings ship the same business day when ordered by 12 PM ET. Standard US shipping is free on orders over US$50 and tracking is included. See our <a href=\"\/pages\/shipping\">shipping details<\/a>.<\/p><h3>What if the engraving is wrong?<\/h3><p>If we make an engraving error or there's a quality issue, we remake your piece free. Eligible non-personalized items can be returned under our <a href=\"\/policies\/refund-policy\">return policy<\/a>.<\/p><p>Not sure where to start? Use the <a href=\"\/pages\/gift-finder\">gift finder<\/a> to narrow pieces by recipient, story and budget.<\/p>"
     },
     "general": {
       "about_collection": "About {{ title }}",
@@ -28,9 +28,9 @@
     }
   },
   "delivery": {
-    "intro": "Every piece is custom-engraved in the USA after you drop your pin. Plan for production, then carrier transit.",
+    "intro": "Most pieces are custom-engraved in the USA after you drop your pin, so plan for production, then carrier transit. In-stock gifts skip production.",
     "rates": "Standard US shipping is free on orders over $50. Tracking is included on every order. Available options and final charges appear at checkout.",
-    "production": "We typically ship within 7–10 business days of your order. The daily processing cutoff is 12 PM Eastern Time. Production time is separate from transit time.",
+    "production": "Engraved pieces typically ship within 7–10 business days of your order. In-stock gifts ship the same business day when ordered by 12 PM Eastern Time. Production time is separate from transit time.",
     "transit": "After we ship, carrier transit adds additional business days depending on your address (usually several domestically). This is an estimate, not a guaranteed arrival date.",
     "proof": "Check all engraving details before ordering and use the live preview on the product page. Photo proofs are not a standard step — confirm your pin and text before checkout.",
     "tracking_heading": "How do I track my order?",

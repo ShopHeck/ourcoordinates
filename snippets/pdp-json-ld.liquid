@@ -18,6 +18,10 @@
   assign ld_rating_value = product.metafields.reviews.rating.value.rating | default: 0 | plus: 0
   assign ld_prod_min = 7
   assign ld_prod_max = 10
+  if product.tags contains 'ships-fast'
+    assign ld_prod_min = 0
+    assign ld_prod_max = 1
+  endif
   assign ld_transit_min = settings.transit_days | default: 5
   assign ld_transit_max = ld_transit_min | plus: 3
   assign ld_free_threshold_cents = settings.free_shipping_threshold | default: 50 | times: 100

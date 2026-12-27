@@ -7,7 +7,7 @@
     assign is_bubble_necklace = true
   endif
   assign prod_seconds = settings.production_days | times: 86400
-  if product.handle == 'magnetic-couples-bracelet-set'
+  if product.tags contains 'ships-fast' or product.handle == 'magnetic-couples-bracelet-set'
     assign same_day_shipping = true
     assign prod_seconds = 0
   endif
@@ -100,9 +100,7 @@
       <p class="pdp__shipline">
         <strong>{{ settings.shipping_promise }}.</strong>
         {%- if same_day_shipping -%}
-          &nbsp;In stock &mdash; order by 12 PM ET for same-day shipping,
-        {%- elsif fast_ship -%}
-          &nbsp;In stock &mdash; ships in 1–2 business days
+          &nbsp;In stock &mdash; order by 12 PM ET for same-day shipping
         {%- elsif is_bubble_necklace -%}
           &nbsp;Ships in 7–10 business days · Free remake on engraving errors
         {%- else -%}
@@ -138,8 +136,7 @@
 
       {%- capture holiday_pdp -%}{%- render 'holiday-phase', context: 'pdp', fast_product: fast_ship -%}{%- endcapture -%}
       {%- assign holiday_pdp = holiday_pdp | strip -%}
-      {%- comment -%} Same-day pieces ship later than the general in-stock cutoff, so its dates would be wrong for them. {%- endcomment -%}
-      {%- if holiday_pdp != blank and is_bubble_necklace == false and is_gift_card == false and same_day_shipping != true -%}
+      {%- if holiday_pdp != blank and is_bubble_necklace == false and is_gift_card == false -%}
         <p class="pdp__occasion">
           <span class="pdp__occasion-dot" aria-hidden="true">◆</span>
           {{ holiday_pdp }}
@@ -379,7 +376,7 @@
           Guarantees 1 ("Free remake on engraving errors") and 4 ("Ships in
           7–10 business days") describe engraved, made-to-order pieces. On
           non-engraved or in-stock products they contradicted the shipline
-          ("ships in 1–2 business days"), so those PDPs get lines that match
+          ("order by 12 PM ET for same-day shipping"), so those PDPs get lines that match
           what actually happens to the order.
         {%- endcomment -%}
         <ul class="guarantees">
@@ -397,9 +394,7 @@
           {%- endif -%}
           {%- if is_gift_card -%}
           {%- elsif same_day_shipping -%}
-            <li>Ships same day when ordered by 12 PM ET</li>
-          {%- elsif fast_ship -%}
-            <li>In stock — ships in 1–2 business days</li>
+            <li>Ships the same business day when ordered by 12 PM ET</li>
           {%- elsif settings.guarantee_4 != blank -%}
             <li>{{ settings.guarantee_4 }}</li>
           {%- endif -%}
@@ -494,7 +489,7 @@
               {% render 'delivery-details', same_day_shipping: fast_ship %}
             {%- endif -%}
             {%- if same_day_shipping -%}
-              <p>In stock and ships the same day when ordered by 12 PM ET. If it arrives damaged, contact us for help.</p>
+              <p>In stock and ships the same business day when ordered by 12 PM ET. Unworn items can be returned within 30 days of delivery. If your order arrives damaged or defective, contact us within 30 days and we&#39;ll replace or refund it. Please double-check your shipping address at checkout.</p>
             {%- elsif section.settings.show_engraving -%}
               <p>Personalized pieces are made to order and ship in 7–10 business days, plus carrier transit time. Because each one is custom, personalized orders are final sale and can&#39;t be refunded. If we make an engraving error or there&#39;s a quality issue, contact us within 30 days of delivery and we&#39;ll remake your piece free. Please double-check your shipping address at checkout. If a package is lost or undeliverable because of an incorrect address, the customer is responsible, and we can&#39;t offer a refund or remake.</p>
             {%- else -%}

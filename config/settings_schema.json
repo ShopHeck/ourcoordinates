@@ -80,7 +80,7 @@
         "type": "text",
         "id": "holiday_fast_cutoff",
         "label": "Last day to order in-stock gifts (YYYY-MM-DD)",
-        "info": "In-stock products tagged 'ships-fast' are promoted until this date, then the site switches to the last call (if set) or the gift card."
+        "info": "Ends at 12 PM ET on this date. In-stock products tagged 'ships-fast' are promoted until then, then the site switches to the last call (if set) or the gift card."
       },
       {
         "type": "text",
