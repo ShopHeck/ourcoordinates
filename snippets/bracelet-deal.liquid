@@ -1,0 +1,11 @@
+{%- comment -%}
+  Second-bracelet offer under the price. Shows on products tagged "bracelet-deal".
+  The discount itself is the automatic "Save Half" discount in Shopify admin.
+  Turn the discount off? Clear Theme settings > Gifting & upsells > Bracelet offer text.
+{%- endcomment -%}
+{%- if product.tags contains 'bracelet-deal' and product.available and settings.bracelet_deal_text != blank -%}
+  <p class="pdp__occasion">
+    <span class="pdp__occasion-dot" aria-hidden="true">◆</span>
+    <span>{{ settings.bracelet_deal_text }}</span>
+  </p>
+{%- endif -%}
