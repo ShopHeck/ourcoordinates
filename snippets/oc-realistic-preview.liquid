@@ -49,6 +49,13 @@
   if preview_config != blank or oc_3d_shape != blank
     assign has_oc_preview = true
   endif
+  comment
+    The leather bracelet has four small plates the photo overlay cannot map,
+    so it uses the four-part preview in the buy box instead.
+  endcomment
+  if preview_type == 'leather-bracelet' or template.suffix == 'leather-bracelet'
+    assign has_oc_preview = false
+  endif
 -%}
 
 {%- if has_oc_preview -%}
