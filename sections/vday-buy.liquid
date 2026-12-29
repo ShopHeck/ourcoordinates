@@ -7,6 +7,27 @@
 {%- liquid
   assign p = section.settings.product
   assign v = p.selected_or_first_available_variant
+
+  comment
+    This page describes one style only. Keep the variants whose first option
+    matches the setting; if none do (style renamed or removed), show them all.
+  endcomment
+  assign style = section.settings.style | strip
+  assign style_found = false
+  assign style_v = nil
+  if style != blank
+    for variant in p.variants
+      if variant.option1 == style
+        assign style_found = true
+        if style_v == nil and variant.available
+          assign style_v = variant
+        endif
+      endif
+    endfor
+    if style_found and v.option1 != style
+      assign v = style_v | default: v
+    endif
+  endif
   assign now_s = 'now' | date: '%s' | plus: 0
   assign std_s = 0
   assign fast_s = 0
@@ -54,19 +75,21 @@
 
         {%- form 'product', p, data-product-form: '' -%}
           <fieldset>
-            <legend>{{ p.options.first }}: <span data-vday-chosen>{{ v.title }}</span></legend>
+            <legend>{{ p.options.last }}: <span data-vday-chosen>{{ v.options.last }}</span></legend>
             <div class="vday-swatches">
               {%- for variant in p.variants -%}
+                {%- if style_found and variant.option1 != style -%}{%- continue -%}{%- endif -%}
+                {%- assign color_name = variant.options.last -%}
                 {%- assign vimg = variant.image | default: p.featured_image -%}
                 <label class="vday-swatch">
                   <input type="radio" name="id" value="{{ variant.id }}" required
-                         data-name="{{ variant.title | escape }}"
+                         data-name="{{ color_name | escape }}"
                          data-image="{{ vimg | image_url: width: 1200 }}"
-                         data-alt="{{ p.title | escape }}, {{ variant.title | escape }}"
+                         data-alt="{{ p.title | escape }}, {{ color_name | escape }}"
                          {% if variant.id == v.id %}checked{% endif %}
                          {% unless variant.available %}disabled{% endunless %}>
                   <span class="vday-swatch__img">{{ vimg | image_url: width: 200 | image_tag: alt: '', loading: 'lazy', width: 200, height: 200 }}</span>
-                  <span class="vday-swatch__name">{{ variant.title }}{% unless variant.available %} (sold out){% endunless %}</span>
+                  <span class="vday-swatch__name">{{ color_name }}{% unless variant.available %} (sold out){% endunless %}</span>
                 </label>
               {%- endfor -%}
             </div>
@@ -122,6 +145,7 @@
   "name": "Valentine's: buy box",
   "settings": [
     { "type": "product", "id": "product", "label": "Product" },
+    { "type": "text", "id": "style", "label": "Only show this style", "info": "Matches the product's first option, e.g. Matching Set. Leave blank to show every variant." },
     { "type": "image_picker", "id": "image", "label": "Opening photo", "info": "Replaced by the variant photo once a color is picked." },
     { "type": "text", "id": "image_caption", "label": "Photo caption", "default": "Shown in Red" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Half for you. Half for them." },

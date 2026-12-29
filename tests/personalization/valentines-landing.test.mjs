@@ -41,3 +41,9 @@ test('buy box and date section agree on the order-by dates', () => {
 test('announcement bar does not promise the engraving lead time on this page', () => {
   assert.match(read('sections/announcement-bar.liquid'), /template == 'page\.valentines-magnetic'/);
 });
+
+test('buy box sells only the style the page describes, by color name', () => {
+  assert.match(buy, /style_found and variant\.option1 != style -%}{%- continue/);
+  assert.doesNotMatch(buy, /{{ variant\.title/, 'show the color, not "Style / Color"');
+  assert.match(read('templates/page.valentines-magnetic.json'), /"style": "Matching Set"/);
+});
